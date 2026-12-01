@@ -24,9 +24,9 @@ export const roles: Role[] = [
     period: 'Sep 2023–Apr 2026',
     location: 'Ottawa, Canada (Remote)',
     summary:
-      'Growth and onboarding features on the web and mobile practitioner apps.',
+      'Onboarding and Growth team features on the web and mobile practitioner apps.',
     highlights: [
-      'Contributed to and peer-led web and mobile front-end architecture on the growth and onboarding teams, using React, React Native, and GraphQL for revenue-critical products.',
+      'Contributed to and peer-led web and mobile front-end architecture on the Onboarding and Growth teams, using React, React Native, and GraphQL for revenue-critical products.',
       'Ran Mixpanel A/B experiments across onboarding with Data and Analytics, informing the roadmap for practitioner acquisition.',
       'Shipped growth and onboarding features on fullscript.com and the React Native apps used by practitioners to build supplement plans and manage patient care.',
       'Re-engineered the cross-platform auto-refill experience with same-date delivery consolidation, unifying backend shipping logic and removing UI state drift between web and mobile.',

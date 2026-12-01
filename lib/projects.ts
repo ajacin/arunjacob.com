@@ -96,7 +96,7 @@ const fullscript: Project = {
   year: '2023–2026',
   tagline: 'Practitioner health platform',
   description:
-    'Worked on the growth and onboarding teams across fullscript.com and the mobile apps, shipping features for practitioners who build supplement plans and manage patient care. Ran A/B experiments to improve onboarding.',
+    'Worked on the Onboarding and Growth teams across fullscript.com and the mobile apps, shipping features for practitioners who build supplement plans and manage patient care. Ran A/B experiments to improve onboarding.',
   stack: ['React', 'React Native', 'GraphQL', 'TypeScript'],
   href: 'https://fullscript.com',
   icon: '/projects/fullscript-icon.svg',
