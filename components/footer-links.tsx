@@ -14,8 +14,8 @@ interface FooterLink {
 const links: FooterLink[] = [
   {
     name: 'email',
-    url: 'mailto:hello@arunjacob.com',
-    copyValue: 'hello@arunjacob.com',
+    url: 'mailto:arunjacob2@gmail.com',
+    copyValue: 'arunjacob2@gmail.com',
   },
   {
     name: 'github',

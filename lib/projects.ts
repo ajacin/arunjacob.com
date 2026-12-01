@@ -91,6 +91,57 @@ const fedNews: Project = {
   ],
 };
 
-export { glassNudge, fedNews };
+const fullscript: Project = {
+  name: 'Fullscript',
+  year: '2023–2026',
+  tagline: 'Practitioner health platform',
+  description:
+    'Worked on the growth team across fullscript.com and the mobile apps, shipping features for practitioners who build supplement plans and manage patient care.',
+  stack: ['React', 'React Native', 'GraphQL', 'TypeScript'],
+  href: 'https://fullscript.com',
+  icon: '/projects/fullscript-icon.svg',
+  image: '/projects/fullscript-tile.svg',
+  imageAlt: 'Fullscript practitioner dashboard',
+  imageFit: 'contain',
+  imageBackground: 'bg-[#0B1210]',
+  links: [
+    {
+      label: 'Visit fullscript.com',
+      href: 'https://fullscript.com',
+      external: true,
+      kind: 'primary',
+    },
+  ],
+};
 
-export const projects: Project[] = [glassNudge, fedNews];
+const oracleLending: Project = {
+  name: 'Oracle Banking Corporate Lending',
+  year: '2014–2021',
+  tagline: 'Lending process management',
+  description:
+    'Built loan syndication UI and a shared Oracle JET component library for Oracle Banking Corporate Lending Process Management, covering bilateral and syndicated lending.',
+  stack: ['Oracle JET', 'JavaScript', 'PL/SQL'],
+  href: 'https://www.oracle.com/financial-services/banking/corporate-lending-process-management/',
+  icon: '/projects/oracle-lending-icon.svg',
+  image: '/projects/oracle-lending-tile.svg',
+  imageAlt: 'Oracle Banking Corporate Lending Process Management dashboard',
+  imageFit: 'contain',
+  imageBackground: 'bg-[#120D0B]',
+  links: [
+    {
+      label: 'View the product',
+      href: 'https://www.oracle.com/financial-services/banking/corporate-lending-process-management/',
+      external: true,
+      kind: 'primary',
+    },
+  ],
+};
+
+export { glassNudge, fedNews, fullscript, oracleLending };
+
+export const projects: Project[] = [
+  glassNudge,
+  fedNews,
+  fullscript,
+  oracleLending,
+];

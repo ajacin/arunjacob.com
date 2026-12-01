@@ -19,7 +19,7 @@ export function TechGrid() {
                     <div className="glass-card group flex items-center gap-3 px-3 py-2.5 transition-colors duration-300 hover:bg-glass-strong">
                       <TechLogo
                         tech={tech}
-                        className="h-5 w-5 flex-none text-muted transition-colors duration-300 group-hover:text-accent"
+                        className={`${tech.iconClassName ?? 'h-5 w-5'} flex-none text-muted transition-colors duration-300 group-hover:text-accent`}
                       />
                       <span className="text-[13px] text-muted transition-colors duration-300 group-hover:text-fg">
                         {tech.name}

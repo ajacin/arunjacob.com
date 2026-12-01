@@ -28,6 +28,7 @@ export const roles: Role[] = [
     highlights: [
       'Contributed to and peer-led web and mobile front-end architecture on the growth team, using React, React Native, and GraphQL for revenue-critical products.',
       'Partnered with Data and Analytics on Mixpanel A/B tests across onboarding, informing the roadmap for practitioner acquisition.',
+      'Shipped growth features on fullscript.com and the React Native apps used by practitioners to build supplement plans and manage patient care.',
       'Re-engineered the cross-platform auto-refill experience with same-date delivery consolidation, unifying backend shipping logic and removing UI state drift between web and mobile.',
       'Extended the shared component library with new prop APIs, and implemented ARIA patterns, keyboard navigation, and WCAG 2.1 AA remediation across practitioner-facing features.',
       'Delivered 10+ features end to end, extending Ruby-based services by defining API contracts, changing business logic, and keeping frontend state consistent with backend data flows.',
@@ -83,7 +84,7 @@ export const roles: Role[] = [
     summary:
       'Loan syndication UI and a JET component library adopted by 5+ teams.',
     highlights: [
-      'Led the OBCLPM Loan Syndication team through a strategic product restructure, overseeing architectural design, feature delivery, and dashboard integrations for multi-party corporate lending.',
+      'Led the loan syndication team for Oracle Banking Corporate Lending Process Management (OBCLPM) through a strategic product restructure, overseeing architectural design, feature delivery, and dashboard integrations for multi-party corporate lending.',
       'Built reusable web components shared between the Bilateral and Syndication loan modules, ensuring feature parity across the suite.',
       'Built a custom Oracle JET component library adopted by 5+ feature teams, standardizing front-end engineering practices and reducing development overhead.',
       'Built a configurable system to generate custom credit workflows on demand, supporting first customer onboardings across multiple banking clients.',

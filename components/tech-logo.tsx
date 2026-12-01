@@ -9,7 +9,7 @@ export function TechLogo({
 }) {
   return (
     <svg
-      viewBox="0 0 24 24"
+      viewBox={tech.viewBox ?? '0 0 24 24'}
       aria-hidden="true"
       focusable="false"
       className={className}

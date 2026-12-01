@@ -63,7 +63,7 @@ export default function HomePage() {
             >
               Résumé
             </a>
-            <a href="mailto:hello@arunjacob.com" className={secondaryButton}>
+            <a href="mailto:arunjacob2@gmail.com" className={secondaryButton}>
               <Mail className="h-4 w-4" />
               Email me
             </a>
@@ -197,7 +197,7 @@ export default function HomePage() {
           backend is part of the job. The fastest way to reach me is email.
         </p>
         <div className="mt-7 flex flex-wrap gap-3">
-          <a href="mailto:hello@arunjacob.com" className={primaryButton}>
+          <a href="mailto:arunjacob2@gmail.com" className={primaryButton}>
             <Mail className="h-4 w-4" />
             Email me
           </a>

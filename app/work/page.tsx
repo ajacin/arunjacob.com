@@ -46,7 +46,7 @@ export default function WorkPage() {
               Download résumé
               <ArrowRight className="h-4 w-4" />
             </a>
-            <a href="mailto:hello@arunjacob.com" className={secondaryButton}>
+            <a href="mailto:arunjacob2@gmail.com" className={secondaryButton}>
               <Mail className="h-4 w-4" />
               Email me
             </a>
@@ -112,8 +112,8 @@ export default function WorkPage() {
 
       <section className="pt-20 sm:pt-24">
         <SectionHeading
-          eyebrow="Projects"
-          title="Two products, shipped end to end."
+          eyebrow="Selected work"
+          title="Products and platforms I've worked on."
         />
         <div className="grid gap-4 md:grid-cols-2">
           {projects.map((project) => (
@@ -149,7 +149,7 @@ export default function WorkPage() {
           backend is part of the job. The fastest way to reach me is email.
         </p>
         <div className="mt-7 flex flex-wrap gap-3">
-          <a href="mailto:hello@arunjacob.com" className={primaryButton}>
+          <a href="mailto:arunjacob2@gmail.com" className={primaryButton}>
             <Mail className="h-4 w-4" />
             Email me
           </a>

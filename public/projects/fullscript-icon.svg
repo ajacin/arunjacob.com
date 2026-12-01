@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80" role="img" aria-label="Fullscript">
+  <rect width="80" height="80" rx="18" fill="#13201B"/>
+  <g transform="rotate(-38 40 40)">
+    <rect x="22" y="31" width="36" height="18" rx="9" fill="#8CE8C3"/>
+    <path d="M31 31h9v18h-9a9 9 0 0 1 0-18z" fill="#57BE98"/>
+    <path d="M38 31h4v18h-4z" fill="#0F3B2C" opacity="0.35"/>
+  </g>
+  <circle cx="56" cy="26" r="4" fill="#8CE8C3" opacity="0.6"/>
+</svg>
