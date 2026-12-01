@@ -24,15 +24,15 @@ export default function WorkPage() {
         </Reveal>
         <Reveal delay={80}>
           <h1 className="mt-4 max-w-[20ch] text-[clamp(2.4rem,6vw,4rem)] font-light leading-[1.02] tracking-[-0.04em] text-fg">
-            A decade of interface work, with the backend to match.
+            The work, in order.
           </h1>
         </Reveal>
         <Reveal delay={160}>
           <p className="mt-6 max-w-[60ch] text-[16px] leading-7 text-muted">
             I&apos;ve spent ten years shipping product interfaces at scale
             across healthcare, pharmacy, corporate banking, and lending. I build
-            the Node.js and TypeScript services underneath them. The full
-            timeline, plus two products I&apos;ve shipped on my own.
+            the Node.js and TypeScript services underneath them. Below is the
+            full timeline, plus selected products and platforms.
           </p>
         </Reveal>
         <Reveal delay={240}>

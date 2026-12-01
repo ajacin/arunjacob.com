@@ -24,11 +24,11 @@ export const roles: Role[] = [
     period: 'Sep 2023–Apr 2026',
     location: 'Ottawa, Canada (Remote)',
     summary:
-      'Growth features on the web and mobile practitioner apps.',
+      'Growth and onboarding features on the web and mobile practitioner apps.',
     highlights: [
-      'Contributed to and peer-led web and mobile front-end architecture on the growth team, using React, React Native, and GraphQL for revenue-critical products.',
-      'Partnered with Data and Analytics on Mixpanel A/B tests across onboarding, informing the roadmap for practitioner acquisition.',
-      'Shipped growth features on fullscript.com and the React Native apps used by practitioners to build supplement plans and manage patient care.',
+      'Contributed to and peer-led web and mobile front-end architecture on the growth and onboarding teams, using React, React Native, and GraphQL for revenue-critical products.',
+      'Ran Mixpanel A/B experiments across onboarding with Data and Analytics, informing the roadmap for practitioner acquisition.',
+      'Shipped growth and onboarding features on fullscript.com and the React Native apps used by practitioners to build supplement plans and manage patient care.',
       'Re-engineered the cross-platform auto-refill experience with same-date delivery consolidation, unifying backend shipping logic and removing UI state drift between web and mobile.',
       'Extended the shared component library with new prop APIs, and implemented ARIA patterns, keyboard navigation, and WCAG 2.1 AA remediation across practitioner-facing features.',
       'Delivered 10+ features end to end, extending Ruby-based services by defining API contracts, changing business logic, and keeping frontend state consistent with backend data flows.',
@@ -43,14 +43,11 @@ export const roles: Role[] = [
     location: 'Toronto, Canada',
     note: 'Client: Loblaw pharmacy platform. Worked across the store IAM team and a cross-team KPI initiative.',
     summary:
-      'A high-volume pharmacy ingestion service, built for PHIPA and PIPEDA compliance.',
+      'Responsive React interfaces for the Loblaw pharmacy platform, with supporting Node.js services.',
     highlights: [
-      'Built the Node.js, Express, and TypeScript ingestion service for a cross-team KPI initiative, capturing high-volume prescription lifecycle events across the national store network.',
-      'Structured request handling with Express middleware, schema validation, consistent error responses, and PII sanitization: hashing or dropping high-risk fields before persistence to satisfy PHIPA and PIPEDA.',
-      'Persisted validated events to PostgreSQL and produced sanitized, analytics-ready payloads for a Google Cloud analytics pipeline feeding fill-time, refill-adherence, and queue-time dashboards.',
-      'Developed store IAM endpoints on the Node service layer, extending authentication and authorization flows backed by MongoDB.',
       'Built scalable React, Redux, and GraphQL front-end architecture, including responsive Material UI pharmacist interfaces with keyboard-only navigation and ARIA semantics to WCAG 2.1 AA.',
       'Wrote Jest unit and integration tests across the Node service layer, alongside React Testing Library coverage on the front end.',
+      'Supported the platform’s Node.js, Express, and TypeScript services, including a prescription ingestion service and store IAM endpoints, with schema validation and PII sanitization for PHIPA and PIPEDA compliance.',
     ],
     stack: [
       'Node.js',

@@ -8,7 +8,12 @@ import { SectionHeading } from '@/components/section-heading';
 import { TechGrid } from '@/components/tech-grid';
 import { featuredRoles } from '@/lib/experience';
 import { projects } from '@/lib/projects';
-import { primaryButton, quietLink, secondaryButton } from '@/lib/ui';
+import {
+  primaryButton,
+  quietLink,
+  secondaryButton,
+  timelineButton,
+} from '@/lib/ui';
 
 export const metadata: Metadata = {
   title: { absolute: 'Arun Jacob' },
@@ -98,8 +103,8 @@ export default function HomePage() {
         <SectionHeading
           eyebrow="Experience"
           action={
-            <Link href="/work" className={quietLink}>
-              Full timeline
+            <Link href="/work" className={timelineButton}>
+              See the full timeline
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           }
