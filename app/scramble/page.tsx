@@ -54,10 +54,10 @@ const answers: Answer[] = [
 export default function ScramblePage() {
   return (
     <div>
-      <h1 className="text-[22px] font-medium text-[#1A1A1A] dark:text-[#EBEBEA] mb-3">
+      <h1 className="mb-3 text-[22px] font-medium text-fg">
         Baby Word Scramble - Answer Key
       </h1>
-      <p className="text-[#1A1A1A] dark:text-[#EBEBEA] leading-[1.75] mb-6">
+      <p className="mb-6 leading-[1.75] text-fg">
         Answer key for the newborn baby word scramble. The cards are numbered 1
         through 36; each scramble is shown here with its answer.
       </p>
@@ -68,7 +68,7 @@ export default function ScramblePage() {
 
       <table className="w-full border-collapse text-sm">
         <thead>
-          <tr className="border-b border-[#E5E5E4] dark:border-[#2E2E2D] text-left text-xs uppercase tracking-wide text-[#6B7280] dark:text-[#9CA3AF]">
+          <tr className="border-b border-line text-left text-xs uppercase tracking-wide text-muted">
             <th className="py-2 pr-3 font-medium w-10">No.</th>
             <th className="py-2 pr-3 font-medium">Scrambled</th>
             <th className="py-2 font-medium">Answer</th>
@@ -78,9 +78,9 @@ export default function ScramblePage() {
           {answers.map((a) => (
             <tr
               key={a.no}
-              className="border-b border-[#F0F0EE] dark:border-[#1F1F1E]"
+              className="border-b border-line"
             >
-              <td className="py-2 pr-3 text-[#6B7280] dark:text-[#9CA3AF]">
+              <td className="py-2 pr-3 text-muted">
                 {a.no}
               </td>
               <td className="py-2 pr-3 font-mono text-[13px]">{a.scramble}</td>

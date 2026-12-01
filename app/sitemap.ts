@@ -1,44 +1,16 @@
-import { promises as fs } from 'fs';
-import path from 'path';
+import type { MetadataRoute } from 'next';
 
 const SITE_URL = 'https://arunjacob.com';
 
-async function getNoteSlugs(dir: string) {
-  const entries = await fs.readdir(dir, {
-    recursive: true,
-    withFileTypes: true,
-  });
-  return entries
-    .filter((entry) => entry.isFile() && entry.name === 'page.mdx')
-    .map((entry) => {
-      const relativePath = path.relative(
-        dir,
-        path.join(entry.parentPath, entry.name)
-      );
-      return path.dirname(relativePath);
-    })
-    .map((slug) => slug.replace(/\\/g, '/'));
-}
-
-export default async function sitemap() {
-  const postsDirectory = path.join(process.cwd(), 'app', 'blog', 'posts');
-  let slugs: string[] = [];
-
-  try {
-    slugs = await getNoteSlugs(postsDirectory);
-  } catch {
-    // Posts directory doesn't exist yet
-  }
-
-  const posts = slugs.map((slug) => ({
-    url: `${SITE_URL}/blog/posts/${slug}`,
-    lastModified: new Date().toISOString(),
-  }));
-
-  const routes = ['', '/work', '/blog'].map((route) => ({
-    url: `${SITE_URL}${route}`,
-    lastModified: new Date().toISOString(),
-  }));
-
-  return [...routes, ...posts];
+// Only the public site belongs here. /uses, /colophon, /rpn, /psw, /scramble,
+// /learn and /glassnudge/* are URL-only and deliberately absent.
+//
+// No `lastModified`: a build-time timestamp claims every page changed on every
+// deploy, which teaches crawlers to ignore the field.
+export default function sitemap(): MetadataRoute.Sitemap {
+  return [
+    { url: SITE_URL },
+    { url: `${SITE_URL}/work` },
+    { url: `${SITE_URL}/newsletter` },
+  ];
 }

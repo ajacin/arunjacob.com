@@ -3,12 +3,14 @@ export const metadata = {
   description:
     'How this site is built: Next.js App Router, MDX, Tailwind CSS, and TypeScript.',
   alternates: { canonical: '/colophon' },
+  // URL-only: not linked from the site, and nothing here needs to rank.
+  robots: { index: false, follow: false },
 };
 
 # Colophon
 
-This site is a Next.js App Router project written in TypeScript. Pages are MDX files rendered through @next/mdx, and styling is Tailwind CSS 4 set in Geist Sans.
+This site is a Next.js App Router project written in TypeScript. Public pages are TSX, long-form pages are MDX rendered through @next/mdx, and styling is Tailwind CSS 4 with CSS-variable themes set in Geist Sans and Geist Mono.
 
-Code blocks are highlighted with sugar-high, diagrams are rendered with Mermaid, and page views are measured with Vercel Analytics. The site is deployed on Vercel.
+The dark/light toggle is a small class-based script rather than a theme dependency. Code blocks are highlighted with sugar-high, diagrams are rendered with Mermaid, the newsletter page reads FedNews's RSS feed, and page views are measured with Vercel Analytics. Deployment is on Vercel.
 
-The layout is inspired by [leerob.com](https://leerob.com) and started from [leerob/next-mdx-blog](https://github.com/leerob/next-mdx-blog); the content, structure, and components are my own.
+The visual direction borrows its wide column, hairlines, translucent cards, and single accent from [amirdev.nl](https://amirdev.nl/); the content, structure, and components are my own. The project started from [leerob/next-mdx-blog](https://github.com/leerob/next-mdx-blog).

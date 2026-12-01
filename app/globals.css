@@ -1,10 +1,42 @@
 @import 'tailwindcss';
 
-@theme {
-  --font-family-sans: 'Geist Sans', sans-serif;
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant light (&:where(.light, .light *));
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo,
+    monospace;
+
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-glass: var(--glass);
+  --color-glass-strong: var(--glass-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-grid: var(--grid-line);
+  --color-danger: var(--danger);
 }
 
 :root {
+  --bg: #050505;
+  --fg: #ececea;
+  --muted: #9a9a96;
+  --faint: #7d7d78;
+  --line: rgba(255, 255, 255, 0.1);
+  --glass: rgba(255, 255, 255, 0.05);
+  --glass-strong: rgba(255, 255, 255, 0.07);
+  --accent: #8ce8c3;
+  --accent-ink: #04140e;
+  --grid-line: rgba(255, 255, 255, 0.035);
+  --danger: #f87171;
+
+  color-scheme: dark;
+
+  /* sugar-high, tuned for the always-dark code surface */
   --sh-class: #7aa2f7;
   --sh-sign: #89ddff;
   --sh-string: #9ece6a;
@@ -15,6 +47,22 @@
   --sh-entity: #e0af68;
 }
 
+html.light {
+  --bg: #f6f5f1;
+  --fg: #121212;
+  --muted: #5f5f5a;
+  --faint: #6f6f69;
+  --line: rgba(0, 0, 0, 0.1);
+  --glass: rgba(255, 255, 255, 0.65);
+  --glass-strong: rgba(255, 255, 255, 0.82);
+  --accent: #0b7a5c;
+  --accent-ink: #f3fffa;
+  --grid-line: rgba(0, 0, 0, 0.045);
+  --danger: #b91c1c;
+
+  color-scheme: light;
+}
+
 html {
   min-width: 360px;
   scrollbar-gutter: stable;
@@ -22,8 +70,15 @@ html {
 }
 
 body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  line-height: 1.65;
   text-rendering: optimizeLegibility;
-  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 h1,
@@ -33,13 +88,80 @@ h4 {
   text-wrap: balance;
 }
 
+::selection {
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+  color: var(--fg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* A barely-there blueprint grid behind the whole page. */
+.site-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 80% 60% at 50% 0%,
+    black 0%,
+    transparent 75%
+  );
+  mask-image: radial-gradient(
+    ellipse 80% 60% at 50% 0%,
+    black 0%,
+    transparent 75%
+  );
+}
+
+.glass-card {
+  background-color: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  backdrop-filter: blur(12px) saturate(120%);
+  -webkit-backdrop-filter: blur(12px) saturate(120%);
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.reveal {
+  opacity: 0;
+  animation: reveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
 pre {
   background-color: #16161e;
-  border-radius: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
   overflow-x: auto;
   padding: 1rem;
   margin: 1.5rem 0;
-  line-height: 1;
+  line-height: 1.5;
 }
 
 pre::-webkit-scrollbar {
@@ -52,38 +174,25 @@ pre {
 }
 
 code {
-  font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
-  font-size: 14px;
-  padding: 0.2em 0.4em;
-  border-radius: 0.3em;
-  background-color: var(--color-gray-100);
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  padding: 0.15em 0.35em;
+  border-radius: 4px;
+  background-color: var(--glass);
+  color: var(--fg);
 }
 
 pre code {
   background-color: transparent;
   padding: 0;
   border: none;
-  font-size: 14px;
+  font-size: 13.5px;
   line-height: 1.5;
+  color: #e5e7eb;
 }
 
 pre code > span .sh__token--identifier {
   color: white !important;
-}
-
-code:not(pre code) span {
-  font-weight: 500;
-  color: black !important;
-}
-
-@media (prefers-color-scheme: dark) {
-  code {
-    background-color: var(--color-zinc-800);
-  }
-
-  code:not(pre code) span {
-    color: var(--color-zinc-100) !important;
-  }
 }
 
 pre code span {
@@ -91,11 +200,12 @@ pre code span {
 }
 
 hr {
-  color: var(--color-gray-200);
+  border-color: var(--line);
 }
 
 input[type='text'],
-input[type='email'] {
+input[type='email'],
+input[type='password'] {
   -webkit-appearance: none;
   -moz-appearance: none;
   appearance: none;
@@ -107,4 +217,75 @@ table {
   overflow-x: auto;
   white-space: nowrap;
   text-align: left;
+}
+
+@media (max-width: 640px) {
+  .glass-card {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    animation: none;
+    opacity: 1;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  html,
+  html.dark,
+  html.light {
+    --bg: #ffffff !important;
+    --fg: #000000 !important;
+    --muted: #333333 !important;
+    --faint: #555555 !important;
+    --line: #d4d4d4 !important;
+    --glass: #ffffff !important;
+    --glass-strong: #ffffff !important;
+    --accent: #0b7a5c !important;
+    --accent-ink: #ffffff !important;
+    --grid-line: transparent !important;
+
+    color-scheme: light;
+  }
+
+  /* The share-only pages carry hardcoded dark card fills. Normalise every
+     element for paper rather than trying to tokenise those pages. */
+  *,
+  *::before,
+  *::after {
+    background: transparent !important;
+    color: #000000 !important;
+    border-color: #d4d4d4 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .site-grid {
+    display: none !important;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+
+  img,
+  svg {
+    break-inside: avoid;
+  }
 }

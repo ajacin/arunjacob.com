@@ -23,34 +23,34 @@ function CodeBlock({ inline, className, children, ...props }: CodeComponentProps
   }
 
   if (inline) {
-    const highlighted = highlight(codeString);
     return (
       <code
-        dangerouslySetInnerHTML={{ __html: highlighted }}
-        className="font-mono text-[13.5px] px-1 py-0.5 rounded bg-gray-100 dark:bg-zinc-800"
+        className="rounded bg-glass px-1.5 py-0.5 font-mono text-[13.5px] text-fg"
         {...props}
-      />
+      >
+        {children}
+      </code>
     );
   }
 
   const highlighted = highlight(codeString);
   return (
-    <pre className="bg-[#16161e] rounded-lg overflow-x-auto p-4 my-6 leading-none [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+    <pre className="my-6 overflow-x-auto rounded-lg bg-[#16161e] p-4 leading-none [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       <code
         dangerouslySetInnerHTML={{ __html: highlighted }}
-        className="font-mono text-[13.5px] leading-[1.5] bg-transparent p-0 border-none [&_span]:font-medium [&_.sh__token--identifier]:!text-white"
+        className="border-none bg-transparent p-0 font-mono text-[13.5px] leading-[1.5] [&_span]:font-medium [&_.sh__token--identifier]:!text-white"
         {...props}
       />
     </pre>
   );
 }
 
-// The site's root layout caps `<main>` at 560px. Prose pages want a little more
-// room than that for their tables; diagram-heavy pages want considerably more.
-// The parent is itself centred, so `left-1/2` lands on the viewport centre and
-// the negative translate pulls the wider box back to be symmetric about it.
-// Spacing around the `-` in calc() is required: `calc(100vw-5rem)` is invalid
-// CSS and the whole declaration is dropped, leaving the box at `width: auto`.
+// The root layout centres a 1086px content column. Prose pages want a little
+// more room than that for their tables; diagram-heavy pages want considerably
+// more. The parent is itself centred, so `left-1/2` lands on the viewport
+// centre and the negative translate pulls the wider box back to be symmetric
+// about it. Spacing around the `-` in calc() is required: `calc(100vw-5rem)` is
+// invalid CSS and the whole declaration is dropped, leaving width auto.
 const WIDTHS = {
   prose: 'min(720px, calc(100vw - 5rem))',
   wide: 'min(920px, calc(100vw - 5rem))',
@@ -128,11 +128,9 @@ export default function EncryptedMarkdownPage({
   // Lock screen
   if ((status !== 'done' && !isCached) || !displayContent) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[60vh]">
-        <h1 className="text-[22px] font-medium text-[#1A1A1A] dark:text-[#EBEBEA] mb-4">
-          {title}
-        </h1>
-        <p className="text-[#6B7280] dark:text-[#9CA3AF] text-sm mb-8 text-center max-w-xs leading-[1.75]">
+      <div className="flex min-h-[60vh] flex-col items-center justify-center">
+        <h1 className="mb-4 text-[22px] font-medium text-fg">{title}</h1>
+        <p className="mb-8 max-w-xs text-center text-sm leading-[1.75] text-muted">
           This content is encrypted. Enter the password to unlock.
         </p>
 
@@ -144,17 +142,17 @@ export default function EncryptedMarkdownPage({
             placeholder="Enter password"
             autoFocus
             disabled={status === 'deriving' || status === 'decrypting'}
-            className="w-full px-4 py-2.5 rounded-lg border border-gray-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-[#1A1A1A] dark:text-[#EBEBEA] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/30 focus:border-[#2563EB] disabled:opacity-50 text-[15px]"
+            className="w-full rounded-lg border border-line bg-glass px-4 py-2.5 text-[15px] text-fg placeholder:text-faint focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30 disabled:opacity-50"
           />
 
           {status === 'error' && (
-            <p className="text-sm text-red-500 dark:text-red-400">{error}</p>
+            <p className="text-sm text-danger">{error}</p>
           )}
 
           <button
             type="submit"
             disabled={!password || status === 'deriving' || status === 'decrypting'}
-            className="w-full px-4 py-2.5 rounded-lg bg-[#1A1A1A] dark:bg-[#EBEBEA] text-white dark:text-[#1A1A1A] font-medium text-[15px] hover:opacity-90 disabled:opacity-40 transition-opacity cursor-pointer"
+            className="w-full cursor-pointer rounded-lg bg-fg px-4 py-2.5 text-[15px] font-medium text-bg transition-opacity hover:opacity-90 disabled:opacity-40"
           >
             {status === 'deriving' || status === 'decrypting'
               ? 'Unlocking...'
@@ -163,7 +161,7 @@ export default function EncryptedMarkdownPage({
         </form>
 
         {status === 'deriving' && (
-          <p className="text-xs text-[#9CA3AF] mt-3">
+          <p className="mt-3 text-xs text-faint">
             Deriving encryption key (this takes ~1 second)...
           </p>
         )}
@@ -177,13 +175,11 @@ export default function EncryptedMarkdownPage({
       className="relative left-1/2 -translate-x-1/2"
       style={{ width: WIDTHS[variant] }}
     >
-      <div className="flex items-center justify-between mb-6 pb-4 border-b border-gray-200 dark:border-zinc-800">
-        <h1 className="text-[22px] font-medium text-[#1A1A1A] dark:text-[#EBEBEA]">
-          {title}
-        </h1>
+      <div className="mb-6 flex items-center justify-between border-b border-line pb-4">
+        <h1 className="text-[22px] font-medium text-fg">{title}</h1>
         <button
           onClick={handleLock}
-          className="text-xs text-[#6B7280] dark:text-[#9CA3AF] hover:text-[#1A1A1A] dark:hover:text-[#EBEBEA] transition-colors cursor-pointer"
+          className="cursor-pointer text-xs text-muted transition-colors hover:text-fg"
         >
           Lock
         </button>
@@ -193,37 +189,37 @@ export default function EncryptedMarkdownPage({
         remarkPlugins={[remarkGfm]}
         components={{
           h1: ({ children, ...props }) => (
-            <h1 className="text-[26px] font-semibold text-[#1A1A1A] dark:text-[#EBEBEA] mt-10 mb-5" {...props}>
+            <h1 className="mt-10 mb-5 text-[26px] font-semibold text-fg" {...props}>
               {children}
             </h1>
           ),
           h2: ({ children, ...props }) => (
-            <h2 className="text-[20px] font-semibold text-[#1A1A1A] dark:text-[#EBEBEA] mt-12 mb-4 pt-6 border-t border-gray-200 dark:border-zinc-800" {...props}>
+            <h2 className="mt-12 mb-4 border-t border-line pt-6 text-[20px] font-semibold text-fg" {...props}>
               {children}
             </h2>
           ),
           h3: ({ children, ...props }) => (
-            <h3 className="text-[17px] font-medium text-[#1A1A1A] dark:text-[#EBEBEA] mt-8 mb-3" {...props}>
+            <h3 className="mt-8 mb-3 text-[17px] font-medium text-fg" {...props}>
               {children}
             </h3>
           ),
           h4: ({ children, ...props }) => (
-            <h4 className="text-[15px] font-medium text-[#1A1A1A] dark:text-[#EBEBEA] mt-6 mb-2" {...props}>
+            <h4 className="mt-6 mb-2 text-[15px] font-medium text-fg" {...props}>
               {children}
             </h4>
           ),
           p: ({ children, ...props }) => (
-            <p className="text-[#1A1A1A] dark:text-[#EBEBEA] leading-[1.75] mb-4" {...props}>
+            <p className="mb-4 leading-[1.75] text-fg" {...props}>
               {children}
             </p>
           ),
           ul: ({ children, ...props }) => (
-            <ul className="text-[#1A1A1A] dark:text-[#EBEBEA] list-disc pl-5 space-y-1 leading-[1.75] mb-4" {...props}>
+            <ul className="mb-4 list-disc space-y-1 pl-5 leading-[1.75] text-fg marker:text-faint" {...props}>
               {children}
             </ul>
           ),
           ol: ({ children, ...props }) => (
-            <ol className="text-[#1A1A1A] dark:text-[#EBEBEA] list-decimal pl-5 space-y-2 leading-[1.75] mb-4" {...props}>
+            <ol className="mb-4 list-decimal space-y-2 pl-5 leading-[1.75] text-fg marker:text-faint" {...props}>
               {children}
             </ol>
           ),
@@ -234,7 +230,7 @@ export default function EncryptedMarkdownPage({
           ),
           a: ({ href, children, ...props }) => {
             const className =
-              'text-[#2563EB] hover:text-[#1A1A1A] dark:text-[#60A5FA] dark:hover:text-[#EBEBEA] underline underline-offset-2 decoration-[#2563EB]/30 dark:decoration-[#60A5FA]/30 transition-colors';
+              'text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:text-fg';
             return (
               <a href={href} target="_blank" rel="noopener noreferrer" className={className} {...props}>
                 {children}
@@ -243,7 +239,7 @@ export default function EncryptedMarkdownPage({
           },
           blockquote: ({ children, ...props }) => (
             <blockquote
-              className="my-6 rounded-r-lg border-l-[3px] border-[#2563EB]/40 dark:border-[#60A5FA]/40 bg-[#2563EB]/[0.04] dark:bg-[#60A5FA]/[0.06] py-3 pl-4 pr-4 text-[#1A1A1A] dark:text-[#EBEBEA] [&>p]:mb-0 [&>p+p]:mt-3"
+              className="my-6 rounded-r-lg border-l-2 border-accent/40 bg-glass py-3 pl-4 pr-4 text-fg [&>p]:mb-0 [&>p+p]:mt-3"
               {...props}
             >
               {children}
@@ -259,20 +255,20 @@ export default function EncryptedMarkdownPage({
               {children}
             </strong>
           ),
-          hr: () => <hr className="my-8 border-gray-200 dark:border-zinc-800" />,
+          hr: () => <hr className="my-8 border-line" />,
           table: ({ children }) => (
-            <div className="overflow-x-auto my-6">
+            <div className="my-6 overflow-x-auto">
               <table className="min-w-full border-collapse text-left text-sm">{children}</table>
             </div>
           ),
           thead: ({ children }) => (
-            <thead className="border-b border-gray-200 dark:border-zinc-700">{children}</thead>
+            <thead className="border-b border-line">{children}</thead>
           ),
           th: ({ children }) => (
-            <th className="px-4 py-2 font-medium text-[#1A1A1A] dark:text-[#EBEBEA] align-top">{children}</th>
+            <th className="px-4 py-2 align-top font-medium text-fg">{children}</th>
           ),
           td: ({ children }) => (
-            <td className="px-4 py-2 text-[#1A1A1A] dark:text-[#EBEBEA] border-b border-gray-100 dark:border-zinc-800 align-top">{children}</td>
+            <td className="border-b border-line px-4 py-2 align-top text-fg">{children}</td>
           ),
           code: CodeBlock,
           pre: ({ children }) => <>{children}</>,

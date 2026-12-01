@@ -1,3 +1,18 @@
+export interface ProjectLink {
+  label: string;
+  href: string;
+  external: boolean;
+  kind?: 'primary' | 'secondary';
+}
+
+export interface ProjectBadge {
+  src: string;
+  alt: string;
+  href: string;
+  width: number;
+  height: number;
+}
+
 export interface Project {
   name: string;
   year: string;
@@ -5,10 +20,13 @@ export interface Project {
   description: string;
   stack: string[];
   href: string;
+  icon: string;
   image: string;
   imageAlt: string;
   imageFit: 'cover' | 'contain';
   imageBackground: string;
+  links: ProjectLink[];
+  badge?: ProjectBadge;
 }
 
 // Facts here are taken from the resume and the product sites. Keep them in
@@ -18,27 +36,59 @@ const glassNudge: Project = {
   year: '2026',
   tagline: 'macOS menu bar reminder app',
   description:
-    'Designed, built, and shipped a native macOS app end to end — UI, code signing, notarization, and distribution — with a LemonSqueezy licensing and payment system covering direct and Setapp sales.',
+    'Designed, built, and shipped a native macOS app end to end — UI, code signing, notarization, and distribution — with a LemonSqueezy licensing system covering direct and Setapp sales.',
   stack: ['Tauri v2', 'Rust', 'React', 'PostgreSQL'],
   href: 'https://glassnudge.app',
+  icon: '/projects/glassnudge-icon.png',
   image: '/projects/glassnudge.webp',
   imageAlt: 'GlassNudge reminder panel and upcoming reminders on macOS',
   imageFit: 'contain',
   imageBackground: 'bg-[#120F1C]',
+  links: [
+    {
+      label: 'Visit glassnudge.app',
+      href: 'https://glassnudge.app',
+      external: true,
+      kind: 'primary',
+    },
+  ],
+  badge: {
+    src: '/projects/setapp-badge.png',
+    alt: 'Available on Setapp',
+    href: 'https://setapp.com/apps/glassnudge',
+    width: 400,
+    height: 158,
+  },
 };
 
 const fedNews: Project = {
   name: 'FedNews',
   year: '2026',
-  tagline: 'Daily frontend newsletter',
+  tagline: 'Daily front-end newsletter',
   description:
-    'A daily frontend brief produced by an 8-agent editorial pipeline — server-side research, drafting, and a Reader Value Gatekeeper that blocks unsourced items before publish.',
+    'A front-end brief produced by an eight-agent editorial pipeline — server-side research, drafting, and a Reader Value Gatekeeper that blocks unsourced items before publish.',
   stack: ['Next.js', 'React', 'TypeScript'],
-  href: 'https://fednews.fyi',
+  href: '/newsletter',
+  icon: '/projects/fednews-icon.svg',
   image: '/projects/fednews.png',
-  imageAlt: 'fednews.fyi — primary-source frontend briefs',
+  imageAlt: 'fednews.fyi — primary-source front-end briefs',
   imageFit: 'contain',
-  imageBackground: 'bg-[#F7F5F2]',
+  // Dark frame so the light OG card floats instead of flooding the card.
+  imageBackground: 'bg-[#0B0B0C]',
+  links: [
+    {
+      label: 'Read the latest',
+      href: '/newsletter',
+      external: false,
+      kind: 'primary',
+    },
+    {
+      label: 'Subscribe',
+      href: 'https://www.fednews.fyi/subscribe',
+      external: true,
+      kind: 'secondary',
+    },
+  ],
 };
 
 export { glassNudge, fedNews };

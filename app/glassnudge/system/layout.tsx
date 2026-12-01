@@ -21,5 +21,5 @@ export default function GlassNudgeSystemLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  return <div className="py-10 sm:py-14">{children}</div>;
 }
