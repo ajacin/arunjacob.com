@@ -10,10 +10,13 @@ const nextConfig: NextConfig = {
   //
   // Do not change this value while a `.next` cache exists. Next 16.2.x's
   // Turbopack respawns PostCSS worker processes without bound when the root and
-  // the persistent cache disagree — hundreds of `node` processes and tens of GB
+  // the persistent cache disagree: hundreds of `node` processes and tens of GB
   // of RAM in under a minute. If the root ever has to change, delete `.next`
   // first.
   turbopack: { root: __dirname },
+  // Next 16.4 writes an AGENTS.md block on every `next dev` run. Keep the repo
+  // clean and free of auto-generated copy.
+  agentRules: false,
   pageExtensions: ['mdx', 'ts', 'tsx'],
   experimental: {
     mdxRs: { mdxType: 'gfm' },

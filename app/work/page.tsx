@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, Mail } from '@/components/icons';
-import { MetricStrip } from '@/components/metric-strip';
 import { ProjectCard } from '@/components/project-card';
 import { Reveal } from '@/components/reveal';
 import { SectionHeading } from '@/components/section-heading';
@@ -12,7 +11,7 @@ import { chip, primaryButton, secondaryButton } from '@/lib/ui';
 export const metadata: Metadata = {
   title: 'Work',
   description:
-    'A decade of front-end leaning full-stack work at Fullscript, Publicis Sapient on the Loblaw pharmacy platform, i-exceed, and Oracle Financial Services — plus GlassNudge and FedNews.',
+    'A decade of front-end leaning full-stack work at Fullscript, Publicis Sapient on the Loblaw pharmacy platform, i-exceed, and Oracle Financial Services, plus GlassNudge and FedNews.',
   alternates: { canonical: '/work' },
 };
 
@@ -30,8 +29,8 @@ export default function WorkPage() {
         </Reveal>
         <Reveal delay={160}>
           <p className="mt-6 max-w-[60ch] text-[16px] leading-7 text-muted">
-            I&apos;ve spent ten years shipping product interfaces at scale —
-            healthcare, pharmacy, corporate banking, and lending — and building
+            I&apos;ve spent ten years shipping product interfaces at scale
+            across healthcare, pharmacy, corporate banking, and lending. I build
             the Node.js and TypeScript services underneath them. The full
             timeline, plus two products I&apos;ve shipped on my own.
           </p>
@@ -54,8 +53,6 @@ export default function WorkPage() {
           </div>
         </Reveal>
       </section>
-
-      <MetricStrip />
 
       <section className="pt-20 sm:pt-24">
         <SectionHeading eyebrow="Timeline" />

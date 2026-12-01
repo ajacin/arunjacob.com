@@ -169,7 +169,7 @@ export default function EncryptedMarkdownPage({
     );
   }
 
-  // Unlocked — render markdown content
+  // Unlocked: render markdown content
   return (
     <div
       className="relative left-1/2 -translate-x-1/2"

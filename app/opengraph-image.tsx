@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og';
 
 export const alt =
-  'Arun Jacob — Front-end leaning full-stack engineer';
+  'Arun Jacob | Front-end leaning full-stack engineer';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -124,38 +124,19 @@ export default function OpengraphImage() {
               alignItems: 'flex-end',
             }}
           >
-            <div style={{ display: 'flex', gap: 40, fontSize: 24 }}>
-              {[
-                ['125k+', 'providers'],
-                ['5M+', 'patients'],
-                ['19%', 'onboarding lift'],
-              ].map(([value, label]) => (
-                <div
-                  key={value}
-                  style={{ display: 'flex', flexDirection: 'column', gap: 4 }}
-                >
-                  <div
-                    style={{
-                      display: 'flex',
-                      color: '#ECECEA',
-                      fontWeight: 400,
-                    }}
-                  >
-                    {value}
-                  </div>
-                  <div
-                    style={{
-                      display: 'flex',
-                      color: '#6C6C68',
-                      fontSize: 17,
-                      letterSpacing: '0.08em',
-                      textTransform: 'uppercase',
-                    }}
-                  >
-                    {label}
-                  </div>
-                </div>
-              ))}
+            <div
+              style={{
+                display: 'flex',
+                gap: 16,
+                fontSize: 22,
+                color: '#9A9A96',
+              }}
+            >
+              <div style={{ display: 'flex' }}>Ten years</div>
+              <div style={{ display: 'flex', color: '#4A4A46' }}>·</div>
+              <div style={{ display: 'flex' }}>Healthcare and banking</div>
+              <div style={{ display: 'flex', color: '#4A4A46' }}>·</div>
+              <div style={{ display: 'flex' }}>TypeScript</div>
             </div>
             <div style={{ display: 'flex', color: '#6C6C68', fontSize: 22 }}>
               arunjacob.com

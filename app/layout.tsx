@@ -16,14 +16,14 @@ export const metadata: Metadata = {
     icon: '/favicon.svg',
   },
   title: {
-    default: 'Arun Jacob — Front-end leaning full-stack engineer',
+    default: 'Arun Jacob | Front-end leaning full-stack engineer',
     template: '%s | Arun Jacob',
   },
   description:
     'Front-end leaning full-stack engineer with 10+ years across healthcare and banking. I build React and React Native products and the Node.js services behind them. Currently building GlassNudge and FedNews. Based in Woodstock, Ontario.',
   authors: [{ name: 'Arun Jacob', url: 'https://arunjacob.com' }],
   openGraph: {
-    title: 'Arun Jacob — Front-end leaning full-stack engineer',
+    title: 'Arun Jacob | Front-end leaning full-stack engineer',
     description:
       'Ten years across healthcare and banking, working in TypeScript end to end. Building GlassNudge and FedNews. Based in Woodstock, Ontario.',
     url: 'https://arunjacob.com',
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     follow: true,
   },
   twitter: {
-    title: 'Arun Jacob — Front-end leaning full-stack engineer',
+    title: 'Arun Jacob | Front-end leaning full-stack engineer',
     description:
       'Ten years across healthcare and banking, working in TypeScript end to end. Building GlassNudge and FedNews.',
     card: 'summary_large_image',

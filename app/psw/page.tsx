@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { Checklist } from '../../components/placement-checklist';
 
 export const metadata: Metadata = {
-  // `absolute` bypasses the root layout's "%s | Arun Jacob" template — this
+  // `absolute` bypasses the root layout's "%s | Arun Jacob" template, so this
   // page is shared publicly and shouldn't carry the site owner's name.
   title: { absolute: 'Personal Support Worker at Fanshawe Woodstock' },
   description:
@@ -50,14 +50,14 @@ const intakes = [
     where: 'Woodstock · full-time weekdays',
     status: 'closed' as const,
     statusLabel: 'Closed',
-    note: 'This fall’s Woodstock intake has closed. So has January 2026. Both are listed here only to show the rhythm — Woodstock does not run a September PSW start.',
+    note: 'This fall’s Woodstock intake has closed. So has January 2026. Both are listed here only to show the rhythm. Woodstock does not run a September PSW start.',
   },
 ];
 
 const requirements = [
   {
     code: 'OSSD',
-    grade: 'Ontario Secondary School Diploma with courses from the College (C), University (U), University/College (M) or Open (O) stream — or equivalent',
+    grade: 'Ontario Secondary School Diploma with courses from the College (C), University (U), University/College (M) or Open (O) stream, or equivalent',
   },
   {
     code: 'Mature applicant',
@@ -80,7 +80,7 @@ const recommended = [
 
 const englishTests = [
   { test: 'IELTS Academic', score: '6.0 overall; no band below 5.5' },
-  { test: 'TOEFL iBT (2026)', score: '4.5 overall; no band below 4 — note the new 1–6 scale' },
+  { test: 'TOEFL iBT (2026)', score: '4.5 overall; no band below 4; note the new 1–6 scale' },
   { test: 'TOEFL iBT (prior to 2026)', score: '79 overall' },
   { test: 'Duolingo', score: '105 overall, with no sub-score below 95' },
   { test: 'CAEL', score: '60 overall, no band below 50; 80 in listening' },
@@ -157,7 +157,7 @@ const timeline = [
     date: '1 May – 10 Dec 2026',
     what: 'Offer confirmation window, January 2027 intake',
     detail:
-      'The period in which winter offers are confirmed. Your own date can vary — check WebAdvisor rather than assuming.',
+      'The period in which winter offers are confirmed. Your own date can vary, so check WebAdvisor rather than assuming.',
   },
   {
     date: '10th day of term',
@@ -189,7 +189,7 @@ const placementGroups = [
   {
     heading: 'Non-medical',
     items: [
-      { id: 'n1', label: 'CPR — Basic Life Support (BLS)', note: 'Renewed annually. Must be in-person or blended; fully online courses do not qualify.' },
+      { id: 'n1', label: 'CPR, Basic Life Support (BLS)', note: 'Renewed annually. Must be in-person or blended; fully online courses do not qualify.' },
       { id: 'n2', label: 'Standard First Aid', note: 'Valid 3 years.' },
       { id: 'n3', label: 'N95 mask fit testing', note: 'Valid 2 years.' },
       { id: 'n4', label: 'Police Vulnerable Sector Check', note: 'Valid 1 year. Police services can take several weeks or longer.' },
@@ -207,7 +207,7 @@ const placementGroups = [
 const contacts = [
   {
     name: 'Klaske Rheubottom, RN, BScN, MScN',
-    role: 'Coordinator, Personal Support Worker Program — Woodstock/Oxford. The person who can confirm which intake is which.',
+    role: 'Coordinator, Personal Support Worker Program, Woodstock/Oxford. The person who can confirm which intake is which.',
     email: 'krheubottom@fanshawec.ca',
   },
   {
@@ -227,7 +227,7 @@ const contacts = [
   },
   {
     name: 'Tam Visser',
-    role: 'Academic and Student Services Consultant — course selection and academic planning',
+    role: 'Academic and Student Services Consultant (course selection and academic planning)',
     email: 't_visser2@fanshawec.ca',
   },
   {
@@ -285,7 +285,7 @@ export default function PswPage() {
           Personal Support Worker
         </h1>
         <p className="text-[16px] leading-relaxed text-[#57534E] dark:text-[#A8A29E] mb-6">
-          A reference for the Personal Support Worker certificate at Fanshawe’s Woodstock campus —
+          A reference for the Personal Support Worker certificate at Fanshawe’s Woodstock campus:
           intakes, admission requirements, English language requirements, the course plan, deadlines
           and the pre-placement checklist. Compiled from the college’s own program, admissions and
           campus pages.
@@ -302,7 +302,7 @@ export default function PswPage() {
       <Section
         id="intakes"
         title="Where the intakes stand"
-        intro="Woodstock runs a January and a May PSW start. On the 2026/2027 catalog both 2027 dates are open — which is unusual enough in health programs to be worth saying plainly."
+        intro="Woodstock runs a January and a May PSW start. On the 2026/2027 catalog both 2027 dates are open, which is unusual enough in health programs to be worth saying plainly."
       >
         <div className="space-y-3">
           {intakes.map((i) => (
@@ -332,7 +332,7 @@ export default function PswPage() {
       <Section
         id="requirements"
         title="What you need to get in"
-        intro="This is the shortest admission list on any health program at the college. There are no required subjects and no minimum grade — only a diploma, or mature applicant status."
+        intro="This is the shortest admission list on any health program at the college. There are no required subjects and no minimum grade, only a diploma, or mature applicant status."
       >
         <ul className="grid sm:grid-cols-2 gap-px bg-[#E7E5E4] dark:bg-[#292524] border border-[#E7E5E4] dark:border-[#292524] rounded overflow-hidden mb-6">
           {requirements.map((r) => (
@@ -372,7 +372,7 @@ export default function PswPage() {
           </span>
           <p className="text-[14px] leading-relaxed">
             <strong className="font-semibold">PSW6 is an open program.</strong> It appears on
-            Fanshawe’s open-programs list, not its competitive list — so unlike Practical Nursing, you
+            Fanshawe’s open-programs list, not its competitive list, so unlike Practical Nursing, you
             are not ranked against other applicants on grades. Meet the minimum, apply early, and the
             seat is yours. That single difference is why the two programs feel nothing alike to apply
             to.
@@ -412,7 +412,7 @@ export default function PswPage() {
         <p className={`${body} mb-4`}>
           PSW asks for <strong className="font-semibold">105 overall with nothing below 95</strong>. On
           Duolingo’s published comparison that is roughly{' '}
-          <strong className="font-semibold">CEFR B2</strong>, around TOEFL iBT 75–80 — a working
+          <strong className="font-semibold">CEFR B2</strong>, around TOEFL iBT 75–80, a working
           proficiency, not a near-native one.
         </p>
         <p className={`${body} mb-4`}>
@@ -426,7 +426,7 @@ export default function PswPage() {
           <strong className="font-semibold">2026 TOEFL iBT uses a new 1–6 band scale</strong>, so
           Fanshawe lists 4.5 for the current test and keeps 79 on the old 0–120 scale for anyone who sat
           it earlier. If you are booking a test, check which version you are booking before you compare
-          scores against this list. The requirement can also be waived in specific cases — a
+          scores against this list. The requirement can also be waived in specific cases. A
           Pre-Admissions Advisor is the one to ask.
         </p>
       </Section>
@@ -483,7 +483,7 @@ export default function PswPage() {
         <h3 className="text-[16px] font-semibold mb-2">What failing a clinical actually costs</h3>
         <p className={`${body} mb-4`}>
           Subject to a review by the program coordinator, you may get a{' '}
-          <strong className="font-semibold">one-time opportunity to repeat a clinical course</strong> —
+          <strong className="font-semibold">one-time opportunity to repeat a clinical course</strong>,
           but only if you have not already failed two other courses, lab or theory. Fail a second
           clinical, whether the same one or a later one, and you are terminated from the program. If you
           fail the consolidation course you cannot progress to the community course.
@@ -491,7 +491,7 @@ export default function PswPage() {
         <p className={`${body} mb-4`}>
           The knock-on matters: failing to progress can carry tuition consequences, and full-time
           students are held responsible for that full term’s tuition. A returning student who has had an
-          interruption cannot go straight into the consolidation practice — they must first complete
+          interruption cannot go straight into the consolidation practice; they must first complete
           the long-term care clinical again, at their own expense.
         </p>
         <p className={body}>
@@ -538,7 +538,7 @@ export default function PswPage() {
           {[
             {
               b: 'Confirm eligibility first.',
-              t: 'An OSSD or mature applicant status is the whole academic bar. If English is not your first language, settle the test question before spending an application — and check which TOEFL scale you would be sitting.',
+              t: 'An OSSD or mature applicant status is the whole academic bar. If English is not your first language, settle the test question before spending an application, and check which TOEFL scale you would be sitting.',
             },
             {
               b: 'Speak to an advisor if anything is unusual.',
@@ -550,7 +550,7 @@ export default function PswPage() {
             },
             {
               b: 'Submit transcripts.',
-              t: 'Order them through OCAS. Applicants are responsible for every document — Fanshawe cannot pull files held by other institutions.',
+              t: 'Order them through OCAS. Applicants are responsible for every document. Fanshawe cannot pull files held by other institutions.',
             },
             {
               b: 'Accept the offer and pay the deposit.',
@@ -593,7 +593,7 @@ export default function PswPage() {
           {[
             { num: '$3,442', lab: 'Total domestic program cost, Woodstock campus' },
             { num: '$17,545', lab: 'Total international program cost, for comparison' },
-            { num: '$3,401', lab: 'Level 1 general expenses — on top of tuition, not included in it' },
+            { num: '$3,401', lab: 'Level 1 general expenses, on top of tuition, not included in it' },
           ].map((s) => (
             <div key={s.num} className="bg-white dark:bg-[#1C1917] p-4">
               <div className="font-semibold text-[24px] leading-none tracking-tight text-[#0F6153] dark:text-[#5FC7B0] tabular-nums">
@@ -606,7 +606,7 @@ export default function PswPage() {
 
         <p className={`${body} mb-4`}>
           The Woodstock total breaks down as{' '}
-          <strong className="font-semibold">$1,783.58 for Level 1 and $1,658.60 for Level 2</strong> —
+          <strong className="font-semibold">$1,783.58 for Level 1 and $1,658.60 for Level 2</strong>;
           the program is billed as two levels, not per course. London’s campus total is $4,245.92 and
           the other regional campuses sit at $3,556.20, so Woodstock is the cheapest place to take this
           program at Fanshawe.
@@ -626,7 +626,7 @@ export default function PswPage() {
 
         <p className={`${body} mb-4`}>
           The published total also excludes the health and dental plan, which is mandatory and billed
-          annually — <strong className="font-semibold">$210.23</strong> for a January start covering
+          annually, at <strong className="font-semibold">$210.23</strong> for a January start covering
           January to August. The bus pass is a London-only charge, so Woodstock students are not billed
           for it, and do not automatically receive it either.
         </p>
@@ -641,7 +641,7 @@ export default function PswPage() {
       <Section
         id="contact"
         title="Who to talk to"
-        intro="The Woodstock campus is small enough that the program coordinator is directly reachable — this is the fastest way to confirm which intake is which."
+        intro="The Woodstock campus is small enough that the program coordinator is directly reachable, so this is the fastest way to confirm which intake is which."
       >
         <ul className="grid sm:grid-cols-2 gap-px bg-[#E7E5E4] dark:bg-[#292524] border border-[#E7E5E4] dark:border-[#292524] rounded overflow-hidden">
           {contacts.map((c) => (
@@ -677,7 +677,7 @@ export default function PswPage() {
         the Canadian tuition and fee breakdown, the clinical progression conditions for PSW, the
         2026–2027 pre-placement requirement checklist, the Woodstock/Oxford campus contacts page and
         the college’s admissions, important dates, competitive and open program listings. Intake
-        availability, fees and deadlines change — confirm anything decisive with the program
+        availability, fees and deadlines change. Confirm anything decisive with the program
         coordinator before acting on it. Fanshawe does not publish a term-by-term course plan for PSW6,
         so the course list here is the college’s own list rather than a schedule, and the level at which
         each course falls is not stated by the college.

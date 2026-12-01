@@ -31,7 +31,7 @@ export function Checklist({
       const raw = localStorage.getItem(storageKey);
       if (raw) setChecked(JSON.parse(raw));
     } catch {
-      // Storage unavailable (private mode, blocked cookies) — fall back to unchecked.
+      // Storage unavailable (private mode, blocked cookies), so fall back to unchecked.
     }
   }, [storageKey]);
 
@@ -77,7 +77,7 @@ export function Checklist({
               >
                 <span className="font-medium">{item.label}</span>
                 {item.note ? (
-                  <span className="text-[#78716C] dark:text-[#A8A29E]"> — {item.note}</span>
+                  <span className="text-[#78716C] dark:text-[#A8A29E]">: {item.note}</span>
                 ) : null}
               </span>
             </label>

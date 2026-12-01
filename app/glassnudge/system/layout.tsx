@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  // `absolute` bypasses the root layout's "%s | Arun Jacob" template — this is
-  // a standalone, password-gated reference page, not a page of the site.
-  title: { absolute: 'GlassNudge — System Design' },
+  // `absolute` bypasses the root layout's "%s | Arun Jacob" template, so this
+  // is a standalone, password-gated reference page, not a page of the site.
+  title: { absolute: 'GlassNudge: System Design' },
   description: 'Password-protected system design reference for GlassNudge.',
   alternates: {
     canonical: '/glassnudge/system',

@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Mail } from '@/components/icons';
-import { MetricStrip } from '@/components/metric-strip';
 import { ProjectCard } from '@/components/project-card';
 import { Reveal } from '@/components/reveal';
 import { SectionHeading } from '@/components/section-heading';
@@ -46,8 +45,7 @@ export default function HomePage() {
           <p className="mt-8 max-w-[58ch] text-[16px] leading-7 text-muted">
             I build fast, accessible product interfaces and the services behind
             them. Ten years across healthcare and banking, working in TypeScript
-            end to end — most recently on React and React Native products
-            serving 125,000+ providers and 5M+ patients.
+            end to end, most recently on React and React Native products.
           </p>
         </Reveal>
 
@@ -78,8 +76,6 @@ export default function HomePage() {
           </p>
         </Reveal>
       </section>
-
-      <MetricStrip />
 
       <section className="pt-24 sm:pt-28">
         <SectionHeading

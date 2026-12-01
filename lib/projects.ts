@@ -36,7 +36,7 @@ const glassNudge: Project = {
   year: '2026',
   tagline: 'macOS menu bar reminder app',
   description:
-    'Designed, built, and shipped a native macOS app end to end — UI, code signing, notarization, and distribution — with a LemonSqueezy licensing system covering direct and Setapp sales.',
+    'Designed, built, and shipped a native macOS app end to end (UI, code signing, notarization, and distribution) with a LemonSqueezy licensing system covering direct and Setapp sales.',
   stack: ['Tauri v2', 'Rust', 'React', 'PostgreSQL'],
   href: 'https://glassnudge.app',
   icon: '/projects/glassnudge-icon.png',
@@ -66,12 +66,12 @@ const fedNews: Project = {
   year: '2026',
   tagline: 'Daily front-end newsletter',
   description:
-    'A front-end brief produced by an eight-agent editorial pipeline — server-side research, drafting, and a Reader Value Gatekeeper that blocks unsourced items before publish.',
+    'A front-end brief produced by an eight-agent editorial pipeline: server-side research, drafting, and a Reader Value Gatekeeper that blocks unsourced items before publish.',
   stack: ['Next.js', 'React', 'TypeScript'],
   href: '/newsletter',
   icon: '/projects/fednews-icon.svg',
   image: '/projects/fednews.png',
-  imageAlt: 'fednews.fyi — primary-source front-end briefs',
+  imageAlt: 'fednews.fyi: primary-source front-end briefs',
   imageFit: 'contain',
   // Dark frame so the light OG card floats instead of flooding the card.
   imageBackground: 'bg-[#0B0B0C]',

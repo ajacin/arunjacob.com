@@ -12,7 +12,7 @@ export const revalidate = 1800;
 export const metadata: Metadata = {
   title: 'Newsletter',
   description:
-    'FedNews — a front-end brief produced by an eight-agent editorial pipeline. Read recent issues or subscribe.',
+    'FedNews: a front-end brief produced by an eight-agent editorial pipeline. Read recent issues or subscribe.',
   alternates: {
     canonical: '/newsletter',
     types: { 'application/rss+xml': 'https://www.fednews.fyi/rss.xml' },
@@ -42,7 +42,7 @@ const steps = [
   {
     number: '03',
     title: 'Reader Value Gatekeeper',
-    body: 'Blocks unsourced items before publish — 100% of them, by the pipeline’s own validation logic.',
+    body: 'Blocks unsourced items before publish, 100% of them, by the pipeline’s own validation logic.',
   },
 ];
 
@@ -64,7 +64,7 @@ export default async function NewsletterPage() {
         <Reveal delay={140}>
           <p className="mt-5 max-w-[58ch] text-[16px] leading-7 text-muted">
             A front-end brief researched, drafted, and gated by an eight-agent
-            editorial pipeline. Primary-source items only — the Reader Value
+            editorial pipeline. Primary-source items only. The Reader Value
             Gatekeeper blocks unsourced claims before publish.
           </p>
         </Reveal>

@@ -6,7 +6,7 @@ import { salt, iv, ciphertext } from './encrypted-content';
 export default function GlassNudgeSystemPage() {
   return (
     <EncryptedMarkdownPage
-      title="GlassNudge — System Design"
+      title="GlassNudge: System Design"
       cacheKey="glassnudge-system-plaintext"
       salt={salt}
       iv={iv}

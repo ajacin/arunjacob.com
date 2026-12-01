@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { Checklist } from '../../components/placement-checklist';
 
 export const metadata: Metadata = {
-  // `absolute` bypasses the root layout's "%s | Arun Jacob" template — this
+  // `absolute` bypasses the root layout's "%s | Arun Jacob" template, so this
   // page is shared publicly and shouldn't carry the site owner's name.
   title: { absolute: 'Practical Nursing at Fanshawe Woodstock' },
   description:
@@ -36,7 +36,7 @@ const intakes = [
     where: 'Woodstock · part-time',
     status: 'closed' as const,
     statusLabel: 'Closed',
-    note: 'The most recent Woodstock part-time start. It ran as a real intake, but the application window has passed — offers for that term are being confirmed between now and 10 December 2026.',
+    note: 'The most recent Woodstock part-time start. It ran as a real intake, but the application window has passed. Offers for that term are being confirmed between now and 10 December 2026.',
   },
   {
     term: 'September 2027',
@@ -50,7 +50,7 @@ const intakes = [
     where: 'Woodstock · part-time',
     status: 'unpub' as const,
     statusLabel: 'Not yet published',
-    note: 'Woodstock part-time runs a Winter start — January intakes appear in both 2026 and 2027 — so a January 2028 start is the expected next Woodstock intake.',
+    note: 'Woodstock part-time runs a Winter start (January intakes appear in both 2026 and 2027), so a January 2028 start is the expected next Woodstock intake.',
   },
 ];
 
@@ -78,7 +78,7 @@ const duolingoScores = [
 
 const plan = [
   {
-    term: 'Winter — Year 1',
+    term: 'Winter, Year 1',
     courses: [
       { code: 'ANAT-1005', name: 'Anatomy & Physiology 1' },
       { code: 'PSYC-1044', name: 'Personal & Working Relationships' },
@@ -87,7 +87,7 @@ const plan = [
     ],
   },
   {
-    term: 'Spring — Year 1',
+    term: 'Spring, Year 1',
     courses: [
       { code: 'ANAT-1012', name: 'Anatomy & Physiology 2' },
       { code: 'NUTR-3001', name: 'Nutrition for Life' },
@@ -95,7 +95,7 @@ const plan = [
     ],
   },
   {
-    term: 'Fall — Year 1',
+    term: 'Fall, Year 1',
     courses: [
       { code: 'NRSG-1011', name: 'Health & Transitions 1' },
       { code: 'NRSG-1013', name: 'Laboratory Practice 1' },
@@ -104,7 +104,7 @@ const plan = [
     ],
   },
   {
-    term: 'Winter — Year 2',
+    term: 'Winter, Year 2',
     courses: [
       { code: 'NRSG-1015', name: 'Health and Transitions 2' },
       { code: 'NRSG-1017', name: 'Laboratory Practice 2' },
@@ -112,7 +112,7 @@ const plan = [
     ],
   },
   {
-    term: 'Spring — Year 2 · joins full-time cohort',
+    term: 'Spring, Year 2 · joins full-time cohort',
     courses: [
       { code: 'NRSG-3011', name: 'Healing and Episodic Health Challenges 1' },
       { code: 'NRSG-1016', name: 'Health Promotion' },
@@ -120,7 +120,7 @@ const plan = [
     ],
   },
   {
-    term: 'Fall — Year 2',
+    term: 'Fall, Year 2',
     courses: [
       { code: 'NRSG-3013', name: 'Healing and Episodic Health Challenges 2' },
       { code: 'NRSG-3014', name: 'Nursing Issues' },
@@ -129,7 +129,7 @@ const plan = [
     ],
   },
   {
-    term: 'Winter — Year 3',
+    term: 'Winter, Year 3',
     courses: [{ code: 'NRSG-5008', name: 'Professional Practice 5' }],
   },
 ];
@@ -153,7 +153,7 @@ const funding = [
   {
     name: 'Part-time OSAP',
     open: true,
-    why: 'A separate application from full-time OSAP, term by term. Covers tuition, books, transport and child care — but not living costs.',
+    why: 'A separate application from full-time OSAP, term by term. Covers tuition, books, transport and child care, but not living costs.',
   },
   {
     name: 'Canada Student Grant for Part-Time Students',
@@ -208,12 +208,12 @@ const contacts = [
   },
   {
     name: 'Jennifer Black',
-    role: 'Coordinator, Practical Nursing Program — Woodstock',
+    role: 'Coordinator, Practical Nursing Program, Woodstock',
     email: 'jennifer.black@fanshawec.ca',
   },
   {
     name: 'Tam Visser',
-    role: 'Academic and Student Services Consultant — course selection and academic planning',
+    role: 'Academic and Student Services Consultant (course selection and academic planning)',
     email: 't_visser2@fanshawec.ca',
   },
   {
@@ -223,7 +223,7 @@ const contacts = [
   },
   {
     name: 'Sarandan Heuston',
-    role: 'Coordinator, Pre-Health Sciences — and PN/PSW Lab Practice Lead',
+    role: 'Coordinator, Pre-Health Sciences, and PN/PSW Lab Practice Lead',
     email: 'sheuston@fanshawec.ca',
   },
   {
@@ -260,7 +260,7 @@ const placementGroups = [
   {
     heading: 'Non-medical',
     items: [
-      { id: 'n1', label: 'CPR — Basic Life Support (BLS)', note: 'Renewed annually. Must be in-person or blended; fully online courses do not qualify.' },
+      { id: 'n1', label: 'CPR, Basic Life Support (BLS)', note: 'Renewed annually. Must be in-person or blended; fully online courses do not qualify.' },
       { id: 'n2', label: 'Standard First Aid', note: 'Valid 3 years.' },
       { id: 'n3', label: 'N95 mask fit testing', note: 'Valid 2 years.' },
       { id: 'n4', label: 'Police Vulnerable Sector Check', note: 'Valid 1 year. Police services can take several weeks or longer.' },
@@ -322,7 +322,7 @@ export default function RpnPage() {
           Practical Nursing, part-time
         </h1>
         <p className="text-[16px] leading-relaxed text-[#57534E] dark:text-[#A8A29E] mb-6">
-          A reference for the part-time Practical Nursing diploma at Fanshawe’s Woodstock campus —
+          A reference for the part-time Practical Nursing diploma at Fanshawe’s Woodstock campus:
           intakes, admission requirements, the three-year course plan, deadlines and the pre-placement
           checklist. Compiled from the college’s own program, admissions and campus pages.
         </p>
@@ -360,7 +360,7 @@ export default function RpnPage() {
       <Section
         id="requirements"
         title="What you need to get in"
-        intro="An Ontario Secondary School Diploma (OSSD) or equivalent — or mature applicant status — with a minimum final grade of 65% in each of four courses."
+        intro="An Ontario Secondary School Diploma (OSSD) or equivalent (or mature applicant status) with a minimum final grade of 65% in each of four courses."
       >
         <ul className="grid sm:grid-cols-2 gap-px bg-[#E7E5E4] dark:bg-[#292524] border border-[#E7E5E4] dark:border-[#292524] rounded overflow-hidden mb-6">
           {requirements.map((r) => (
@@ -379,7 +379,7 @@ export default function RpnPage() {
 
         <h3 className="text-[16px] font-semibold mb-2">Meeting 65% is not the same as getting in</h3>
         <p className={`${body} mb-5`}>
-          Practical Nursing is a competitive program — Fanshawe receives more qualified applicants than
+          Practical Nursing is a competitive program. Fanshawe receives more qualified applicants than
           it has seats. Applicants are ranked on grades in the four required courses above, and on grades
           from post-secondary study (the 12 most recent college or university courses).
         </p>
@@ -410,7 +410,7 @@ export default function RpnPage() {
           Fanshawe’s recommended route is the one-year{' '}
           <strong className="font-semibold">Pre-Health Sciences Pathway to Certificates and Diplomas (PHS2)</strong>.
           Graduates who finish with a cumulative GPA of 3.0 and no grade below 65% in the required courses
-          meet the admission requirements and make a stronger application — the post-secondary grades
+          meet the admission requirements and make a stronger application; the post-secondary grades
           count in the competitive ranking.
         </p>
       </Section>
@@ -436,7 +436,7 @@ export default function RpnPage() {
         <h3 className="text-[16px] font-semibold mb-2">How the Duolingo score works</h3>
         <p className={`${body} mb-4`}>
           All Duolingo English Test scores sit on a single <strong className="font-semibold">10–160
-          scale</strong> — a scaled score, not a percentage. The test reports four individual subscores,
+          scale</strong>: a scaled score, not a percentage. The test reports four individual subscores,
           and your overall score is the <strong className="font-semibold">average of those four</strong>,
           so a weak skill cannot be carried by a strong one.
         </p>
@@ -454,7 +454,7 @@ export default function RpnPage() {
         </ul>
 
         <p className={`${body} mb-4`}>
-          Fanshawe’s structure — 135 overall, a Literacy floor of 130, and nothing else below 125 — is
+          Fanshawe’s structure (135 overall, a Literacy floor of 130, and nothing else below 125) is
           worth reading closely. The Literacy floor is a deliberate check on{' '}
           <strong className="font-semibold">academic reading and writing</strong>, the two skills a
           nursing diploma leans on hardest. In effect: don’t show up able to chat but unable to write.
@@ -462,15 +462,15 @@ export default function RpnPage() {
         <p className={`${body} mb-4`}>
           By Duolingo’s published comparison, 135 is <strong className="font-semibold">CEFR C1</strong>,
           roughly <strong className="font-semibold">TOEFL iBT 104–108</strong>. Two things follow. First,
-          it is a demanding bar, and stricter than the rest of Fanshawe’s own table — the college accepts
+          it is a demanding bar, and stricter than the rest of Fanshawe’s own table: the college accepts
           TOEFL iBT 92 for health programs, which by Duolingo’s own equivalence sits well below 135. If
           there is a choice of tests, that is worth knowing before picking one. Second, the jump from a
-          standard diploma (105) to a health program (135) is roughly B2 to C1 — a different level of
+          standard diploma (105) to a health program (135) is roughly B2 to C1, a different level of
           proficiency, not a nudge.
         </p>
         <p className={body}>
           A free practice test on Duolingo’s site gives an estimated score range before paying for a
-          certified one. The requirement can be waived in specific cases — for example, if you hold
+          certified one. The requirement can be waived in specific cases, for example, if you hold
           college- or university-level English credits from grades 9, 10, 11 and 12 completed in Canada.
           ESL credits do not count for health career programs.
         </p>
@@ -506,7 +506,7 @@ export default function RpnPage() {
         <h3 className="text-[16px] font-semibold mb-2">How the part-time terms actually run</h3>
         <p className={`${body} mb-4`}>
           Classes are in the evenings, Monday to Friday, 17:00–20:00. Clinical placements fall on the
-          weekend — one or both days, depending on the placement. Laboratory and clinical practice begins
+          weekend, one or both days, depending on the placement. Laboratory and clinical practice begins
           in the Fall term of Year 2, the third semester.
         </p>
         <p className={`${body} mb-6`}>
@@ -517,7 +517,7 @@ export default function RpnPage() {
         <h3 className="text-[16px] font-semibold mb-2">London’s part-time stream, for comparison</h3>
         <p className={body}>
           The London part-time stream (PNG5, Fall start) runs evenings 17:00–22:00 with placements Friday
-          through Sunday, and is more flexible — courses can generally be taken in any order. It is
+          through Sunday, and is more flexible: courses can generally be taken in any order. It is
           in-person in London, not online, despite the URL it is published under. For anyone in Woodstock
           that means evening commuting to London for the first two years.
         </p>
@@ -551,7 +551,7 @@ export default function RpnPage() {
       <Section
         id="apply"
         title="How to apply"
-        intro="Part-time programs that lead to an Ontario College credential use the same application process as full-time programs — there is no separate part-time portal."
+        intro="Part-time programs that lead to an Ontario College credential use the same application process as full-time programs; there is no separate part-time portal."
       >
         <ol className="space-y-4">
           {[
@@ -565,7 +565,7 @@ export default function RpnPage() {
             },
             {
               b: 'Apply on OCAS.',
-              t: 'Submit through the Ontario College Application Service at ontariocolleges.ca, finding the program by code — PNG5W for Woodstock part-time, PNG5 for London part-time.',
+              t: 'Submit through the Ontario College Application Service at ontariocolleges.ca, finding the program by code: PNG5W for Woodstock part-time, PNG5 for London part-time.',
             },
             {
               b: 'Submit transcripts.',
@@ -601,7 +601,7 @@ export default function RpnPage() {
       <Section
         id="checklist"
         title="Pre-placement checklist"
-        intro="Clinical placements require a stack of medical and non-medical clearances, all uploaded to Fanshawe’s Synergy system. Several take weeks to obtain — the police check especially — so start early. Ticking items saves progress in this browser only."
+        intro="Clinical placements require a stack of medical and non-medical clearances, all uploaded to Fanshawe’s Synergy system. Several take weeks to obtain (the police check especially), so start early. Ticking items saves progress in this browser only."
       >
         <Checklist groups={placementGroups} />
       </Section>
@@ -641,7 +641,7 @@ export default function RpnPage() {
       <Section
         id="funding"
         title="Paying for it"
-        intro="Short answer on the career-switch grant: no — not for the part-time route. The obstacle is structural rather than immigration status. Permanent residents are eligible for these programs in principle; what disqualifies the part-time path is the three-year length and the part-time course load."
+        intro="Short answer on the career-switch grant: no, not for the part-time route. The obstacle is structural rather than immigration status. Permanent residents are eligible for these programs in principle; what disqualifies the part-time path is the three-year length and the part-time course load."
       >
         <div className="rounded border border-[#E7E5E4] dark:border-[#292524] border-l-4 border-l-[#9C2F17] dark:border-l-[#E8907A] bg-[#FAE7E2] dark:bg-[#331B16] p-4 mb-7">
           <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-[#9C2F17] dark:text-[#E8907A] mb-2">
@@ -690,7 +690,7 @@ export default function RpnPage() {
         </p>
         <p className={body}>
           <strong className="font-semibold">Two things still need confirming.</strong> Whether the
-          part-time PNG5W delivery is on OSAP’s approved-program list — Fanshawe only says “many” part-time
+          part-time PNG5W delivery is on OSAP’s approved-program list; Fanshawe only says “many” part-time
           programs qualify, and this determines whether OSAP is available at all or the bursary route is
           the fallback. And whether the Fanshawe Assistance Bursary is full-time only. Both are one call to
           Student Awards.
@@ -701,7 +701,7 @@ export default function RpnPage() {
       <Section
         id="contact"
         title="Who to talk to"
-        intro="The Woodstock campus is small enough that the program coordinator is directly reachable — this is the fastest way to confirm which intake is opening next."
+        intro="The Woodstock campus is small enough that the program coordinator is directly reachable, so this is the fastest way to confirm which intake is opening next."
       >
         <ul className="grid sm:grid-cols-2 gap-px bg-[#E7E5E4] dark:bg-[#292524] border border-[#E7E5E4] dark:border-[#292524] rounded overflow-hidden">
           {contacts.map((c) => (
@@ -719,7 +719,7 @@ export default function RpnPage() {
       <p className="text-[12.5px] leading-relaxed text-[#A8A29E] dark:text-[#78716C] pt-5 border-t border-[#E7E5E4] dark:border-[#292524]">
         Compiled 14 September 2026 from Fanshawe College’s program, admissions and campus pages, the
         2026/2027 PNG5W progression chart, and the 2026–2027 pre-placement checklist. Intake availability,
-        fees and deadlines change — confirm anything decisive with the program coordinator before acting
+        fees and deadlines change. Confirm anything decisive with the program coordinator before acting
         on it. Where a future intake is described as expected rather than published, it is inferred from
         the annual pattern and is not yet confirmed by the college.
       </p>
