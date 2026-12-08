@@ -66,7 +66,7 @@ const fedNews: Project = {
   year: '2026',
   tagline: 'Daily front-end newsletter',
   description:
-    'A front-end brief produced by an eight-agent editorial pipeline: server-side research, drafting, and a Reader Value Gatekeeper that blocks unsourced items before publish.',
+    'A front-end newsletter of short, primary-sourced briefs for senior engineers who want to keep up with the platform without reading everything.',
   stack: ['Next.js', 'React', 'TypeScript'],
   href: '/newsletter',
   icon: '/projects/fednews-icon.svg',

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, Mail } from '@/components/icons';
+import { EmailButton } from '@/components/email-button';
+import { ArrowRight } from '@/components/icons';
 import { ProjectCard } from '@/components/project-card';
 import { Reveal } from '@/components/reveal';
 import { SectionHeading } from '@/components/section-heading';
@@ -46,10 +47,7 @@ export default function WorkPage() {
               Download résumé
               <ArrowRight className="h-4 w-4" />
             </a>
-            <a href="mailto:arunjacob2@gmail.com" className={secondaryButton}>
-              <Mail className="h-4 w-4" />
-              Email me
-            </a>
+            <EmailButton variant="secondary" />
           </div>
         </Reveal>
       </section>
@@ -149,10 +147,7 @@ export default function WorkPage() {
           backend is part of the job. The fastest way to reach me is email.
         </p>
         <div className="mt-7 flex flex-wrap gap-3">
-          <a href="mailto:arunjacob2@gmail.com" className={primaryButton}>
-            <Mail className="h-4 w-4" />
-            Email me
-          </a>
+          <EmailButton />
           <Link href="/newsletter" className={secondaryButton}>
             Read FedNews
             <ArrowRight className="h-4 w-4" />
