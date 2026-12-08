@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Oracle FLEXCUBE Investor Servicing console">
+  <rect width="1200" height="750" fill="#110E0A"/>
+  <g stroke="#E8C07A" stroke-opacity="0.05">
+    <path d="M100 0V750M300 0V750M500 0V750M700 0V750M900 0V750M1100 0V750"/>
+    <path d="M0 100H1200M0 300H1200M0 500H1200M0 700H1200"/>
+  </g>
+
+  <rect x="90" y="65" width="1020" height="620" rx="18" fill="#16110D" stroke="#3A2E22"/>
+  <path d="M90 83a18 18 0 0 1 18-18h984a18 18 0 0 1 18 18v37H90z" fill="#1B1510"/>
+  <circle cx="122" cy="93" r="5" fill="#4A3A29"/>
+  <circle cx="140" cy="93" r="5" fill="#4A3A29"/>
+  <circle cx="158" cy="93" r="5" fill="#4A3A29"/>
+  <text x="196" y="100" fill="#ECECEA" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="600">Oracle FLEXCUBE</text>
+  <text x="384" y="100" fill="#B9A78D" font-family="Helvetica, Arial, sans-serif" font-size="15">Investor Servicing</text>
+  <rect x="926" y="76" width="160" height="28" rx="14" fill="#332718"/>
+  <text x="1006" y="95" fill="#E8C07A" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">TRANSFER AGENCY</text>
+
+  <rect x="90" y="120" width="220" height="565" fill="#130F0B"/>
+  <g font-family="Helvetica, Arial, sans-serif" font-size="16">
+    <rect x="112" y="150" width="176" height="40" rx="10" fill="#332718"/>
+    <text x="136" y="176" fill="#E8C07A">Funds</text>
+    <text x="136" y="226" fill="#8F7F6B">Investors</text>
+    <text x="136" y="276" fill="#8F7F6B">Subscriptions</text>
+    <text x="136" y="326" fill="#8F7F6B">Redemptions</text>
+    <text x="136" y="376" fill="#8F7F6B">Distributions</text>
+  </g>
+  <rect x="112" y="590" width="176" height="64" rx="12" fill="#1B1510" stroke="#3A2E22"/>
+  <circle cx="140" cy="622" r="14" fill="#332718"/>
+  <text x="162" y="618" fill="#ECECEA" font-family="Helvetica, Arial, sans-serif" font-size="14">Fund admin</text>
+  <text x="162" y="638" fill="#8F7F6B" font-family="Helvetica, Arial, sans-serif" font-size="12">Operations</text>
+
+  <text x="350" y="170" fill="#ECECEA" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="600">Fund accounting</text>
+  <text x="350" y="198" fill="#9C8B75" font-family="Helvetica, Arial, sans-serif" font-size="16">Institutional investor servicing · Valuation date 30 Nov 2026</text>
+
+  <g>
+    <rect x="350" y="224" width="220" height="92" rx="12" fill="#1B1510" stroke="#3A2E22"/>
+    <text x="370" y="258" fill="#E8C07A" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="600">12.42</text>
+    <text x="370" y="286" fill="#9C8B75" font-family="Helvetica, Arial, sans-serif" font-size="14">NAV per unit</text>
+
+    <rect x="590" y="224" width="220" height="92" rx="12" fill="#1B1510" stroke="#3A2E22"/>
+    <text x="610" y="258" fill="#ECECEA" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="600">18.6M</text>
+    <text x="610" y="286" fill="#9C8B75" font-family="Helvetica, Arial, sans-serif" font-size="14">Units in issue</text>
+
+    <rect x="830" y="224" width="220" height="92" rx="12" fill="#1B1510" stroke="#3A2E22"/>
+    <text x="850" y="258" fill="#ECECEA" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="600">1,284</text>
+    <text x="850" y="286" fill="#9C8B75" font-family="Helvetica, Arial, sans-serif" font-size="14">Investor accounts</text>
+  </g>
+
+  <rect x="350" y="342" width="700" height="300" rx="12" fill="#1B1510" stroke="#3A2E22"/>
+  <text x="372" y="376" fill="#ECECEA" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="600">Fund register</text>
+  <text x="1028" y="376" fill="#8F7F6B" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="end">IFRS</text>
+
+  <g font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#8F7F6B">
+    <text x="372" y="406">FUND</text>
+    <text x="682" y="406">CURRENCY</text>
+    <text x="872" y="406" text-anchor="end">NAV</text>
+    <text x="1028" y="406" text-anchor="end">STATUS</text>
+  </g>
+  <line x1="372" y1="418" x2="1028" y2="418" stroke="#3A2E22"/>
+
+  <g font-family="Helvetica, Arial, sans-serif" font-size="14">
+    <text x="372" y="456" fill="#CBD5E4">Balanced growth fund</text>
+    <text x="682" y="456" fill="#9C8B75">USD</text>
+    <text x="872" y="456" fill="#ECECEA" text-anchor="end">12.42</text>
+    <circle cx="912" cy="452" r="6" fill="#5FD3A0"/>
+    <text x="928" y="456" fill="#9C8B75">Priced</text>
+
+    <text x="372" y="504" fill="#CBD5E4">Income fund</text>
+    <text x="682" y="504" fill="#9C8B75">USD</text>
+    <text x="872" y="504" fill="#ECECEA" text-anchor="end">8.16</text>
+    <circle cx="912" cy="500" r="6" fill="#5FD3A0"/>
+    <text x="928" y="504" fill="#9C8B75">Priced</text>
+
+    <text x="372" y="552" fill="#CBD5E4">Money market fund</text>
+    <text x="682" y="552" fill="#9C8B75">USD</text>
+    <text x="872" y="552" fill="#ECECEA" text-anchor="end">1.04</text>
+    <circle cx="912" cy="548" r="6" fill="#E8C07A"/>
+    <text x="928" y="552" fill="#9C8B75">Valuing</text>
+
+    <text x="372" y="600" fill="#CBD5E4">Pension recordkeeping</text>
+    <text x="682" y="600" fill="#9C8B75">USD</text>
+    <text x="872" y="600" fill="#ECECEA" text-anchor="end">4.73</text>
+    <circle cx="912" cy="596" r="6" fill="#5FD3A0"/>
+    <text x="928" y="600" fill="#9C8B75">Priced</text>
+  </g>
+
+  <rect x="350" y="650" width="700" height="1" fill="#3A2E22"/>
+  <text x="350" y="674" fill="#8F7F6B" font-family="Helvetica, Arial, sans-serif" font-size="12">Fund accounting · Data processing · Institutional servicing</text>
+</svg>

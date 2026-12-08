@@ -114,6 +114,29 @@ const fullscript: Project = {
   ],
 };
 
+const iexceed: Project = {
+  name: 'i-exceed Corporate Banking',
+  year: '2021',
+  tagline: 'Corporate banking platform',
+  description:
+    "Led the bank administration module of i-exceed's corporate banking platform, a client-specific deployment for a major financial institution on Azure. Owned application deployments, environment configuration, and 100+ defect fixes through critical UAT and handover.",
+  stack: ['JavaScript', 'Azure'],
+  href: 'https://www.i-exceed.com',
+  icon: '/projects/iexceed-icon.svg',
+  image: '/projects/iexceed-tile.svg',
+  imageAlt: 'i-exceed corporate banking admin console',
+  imageFit: 'contain',
+  imageBackground: 'bg-[#0A1018]',
+  links: [
+    {
+      label: 'Visit i-exceed.com',
+      href: 'https://www.i-exceed.com',
+      external: true,
+      kind: 'primary',
+    },
+  ],
+};
+
 const oracleLending: Project = {
   name: 'Oracle Banking Corporate Lending',
   year: '2014–2021',
@@ -137,11 +160,36 @@ const oracleLending: Project = {
   ],
 };
 
-export { glassNudge, fedNews, fullscript, oracleLending };
+const oracleFcis: Project = {
+  name: 'Oracle FLEXCUBE Investor Servicing',
+  year: '2014–2019',
+  tagline: 'Transfer agency platform',
+  description:
+    'Customized PL/SQL business logic and RAD data-processing modules for FLEXCUBE Investor Servicing (FCIS), used by institutional investor servicing clients. Automated functional and regression tests for FLEXCUBE modules with Oracle Application Testing Suite.',
+  stack: ['PL/SQL', 'Oracle RAD', 'OATS'],
+  href: 'https://www.oracle.com/financial-services/banking/flexcube-investor-servicing/',
+  icon: '/projects/oracle-fcis-icon.svg',
+  image: '/projects/oracle-fcis-tile.svg',
+  imageAlt: 'Oracle FLEXCUBE Investor Servicing fund accounting console',
+  imageFit: 'contain',
+  imageBackground: 'bg-[#110E0A]',
+  links: [
+    {
+      label: 'View the product',
+      href: 'https://www.oracle.com/financial-services/banking/flexcube-investor-servicing/',
+      external: true,
+      kind: 'primary',
+    },
+  ],
+};
+
+export { glassNudge, fedNews, fullscript, iexceed, oracleLending, oracleFcis };
 
 export const projects: Project[] = [
   glassNudge,
   fedNews,
   fullscript,
+  iexceed,
   oracleLending,
+  oracleFcis,
 ];

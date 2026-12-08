@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80" role="img" aria-label="Oracle FLEXCUBE Investor Servicing">
+  <rect width="80" height="80" rx="18" fill="#1A1410"/>
+  <path d="M22 52a18 18 0 0 1 36 0" fill="none" stroke="#E8C07A" stroke-width="7" stroke-linecap="round"/>
+  <rect x="24" y="57" width="10" height="6" rx="2" fill="#E8C07A"/>
+  <rect x="38" y="57" width="10" height="6" rx="2" fill="#E8C07A" opacity="0.75"/>
+  <rect x="52" y="57" width="6" height="6" rx="2" fill="#E8C07A" opacity="0.5"/>
+  <circle cx="57" cy="26" r="4" fill="#E8C07A" opacity="0.6"/>
+</svg>

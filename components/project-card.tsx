@@ -66,7 +66,7 @@ export function ProjectCard({ project }: { project: Project }) {
               {project.tagline}
             </p>
           </div>
-          <span className="ml-auto font-mono text-[11px] text-faint">
+          <span className="ml-auto whitespace-nowrap font-mono text-[11px] text-faint">
             {project.year}
           </span>
         </div>
