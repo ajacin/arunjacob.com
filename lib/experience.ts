@@ -104,7 +104,7 @@ export const roles: Role[] = [
   },
 ];
 
-export const featuredRoles: Role[] = [roles[0], roles[1], roles[3]];
+export const featuredRoles: Role[] = roles.slice(0, 2);
 
 export const education: Education[] = [
   {
