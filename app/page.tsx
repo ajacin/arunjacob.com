@@ -3,12 +3,10 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { EmailButton } from '@/components/email-button';
 import { ArrowRight, ArrowUpRight } from '@/components/icons';
-import { ProjectCard } from '@/components/project-card';
 import { Reveal } from '@/components/reveal';
 import { SectionHeading } from '@/components/section-heading';
 import { TechGrid } from '@/components/tech-grid';
 import { featuredRoles } from '@/lib/experience';
-import { projects } from '@/lib/projects';
 import { primaryButton, secondaryButton } from '@/lib/ui';
 
 export const metadata: Metadata = {
@@ -42,8 +40,8 @@ export default function HomePage() {
 
         <Reveal delay={200}>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Link href="/work" className={primaryButton}>
-              View work
+            <Link href="/work#selected-work" className={primaryButton}>
+              View selected work
               <ArrowRight className="h-4 w-4" />
             </Link>
             <a
@@ -62,15 +60,6 @@ export default function HomePage() {
             Woodstock, Ontario. Remote.
           </p>
         </Reveal>
-      </section>
-
-      <section className="pt-16 sm:pt-20">
-        <SectionHeading title="Selected work" />
-        <div className="grid gap-4 md:grid-cols-2">
-          {projects.map((project) => (
-            <ProjectCard key={project.name} project={project} />
-          ))}
-        </div>
       </section>
 
       <section className="pt-16 sm:pt-20">

@@ -102,13 +102,19 @@ export default function WorkPage() {
         </ol>
       </section>
 
-      <section className="pt-16 sm:pt-20">
+      <section id="selected-work" className="scroll-mt-6 pt-16 sm:pt-20">
         <SectionHeading title="Selected work" />
         <div className="grid gap-4 md:grid-cols-2">
           {projects.map((project) => (
             <ProjectCard key={project.name} project={project} />
           ))}
         </div>
+        <p className="mt-8 text-[12px] leading-6 text-faint">
+          GlassNudge and FedNews are my own products. All other products,
+          names, logos, and screenshots shown here belong to their respective
+          owners. My work on them was performed as part of professional
+          employment or client engagements and does not imply ownership.
+        </p>
       </section>
 
       <section className="pb-10 pt-16 sm:pb-16 sm:pt-20">
