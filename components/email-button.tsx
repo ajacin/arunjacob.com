@@ -34,8 +34,8 @@ async function copyEmail() {
   }
 }
 
-// Keeps mailto as the default action, but also copies the address so the
-// click still does something when the browser has no mail handler.
+// Copies the address on click instead of opening mailto, so the action still
+// works when the browser has no mail handler.
 export function EmailButton({
   variant = 'primary',
   className = '',
@@ -68,10 +68,10 @@ export function EmailButton({
     <a
       href={`mailto:${EMAIL}`}
       onClick={handleClick}
-      className={`${variant === 'primary' ? primaryButton : secondaryButton} ${className}`}
+      className={`${variant === 'primary' ? primaryButton : secondaryButton} min-w-[132px] ${className}`}
     >
       {copied ? <Check className="h-4 w-4" /> : <Mail className="h-4 w-4" />}
-      <span aria-live="polite">{copied ? 'Email copied' : 'Email me'}</span>
+      <span aria-live="polite">{copied ? 'Email copied' : 'Copy email'}</span>
     </a>
   );
 }

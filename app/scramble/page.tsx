@@ -68,7 +68,7 @@ export default function ScramblePage() {
 
       <table className="w-full border-collapse text-sm">
         <thead>
-          <tr className="border-b border-line text-left text-xs uppercase tracking-wide text-muted">
+          <tr className="border-b border-line text-left text-xs text-muted">
             <th className="py-2 pr-3 font-medium w-10">No.</th>
             <th className="py-2 pr-3 font-medium">Scrambled</th>
             <th className="py-2 font-medium">Answer</th>

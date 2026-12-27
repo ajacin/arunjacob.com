@@ -11,7 +11,6 @@ export default function GlassNudgeSystemPage() {
       salt={salt}
       iv={iv}
       ciphertext={ciphertext}
-      variant="wide"
     />
   );
 }

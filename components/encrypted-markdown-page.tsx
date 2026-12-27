@@ -45,16 +45,7 @@ function CodeBlock({ inline, className, children, ...props }: CodeComponentProps
   );
 }
 
-// The root layout centres a 1086px content column. Prose pages want a little
-// more room than that for their tables; diagram-heavy pages want considerably
-// more. The parent is itself centred, so `left-1/2` lands on the viewport
-// centre and the negative translate pulls the wider box back to be symmetric
-// about it. Spacing around the `-` in calc() is required: `calc(100vw-5rem)` is
-// invalid CSS and the whole declaration is dropped, leaving width auto.
-const WIDTHS = {
-  prose: 'min(720px, calc(100vw - 5rem))',
-  wide: 'min(920px, calc(100vw - 5rem))',
-} as const;
+import { primaryButton } from '@/lib/ui';
 
 interface EncryptedMarkdownPageProps {
   title: string;
@@ -63,7 +54,6 @@ interface EncryptedMarkdownPageProps {
   salt: string;
   iv: string;
   ciphertext: string;
-  variant?: keyof typeof WIDTHS;
 }
 
 export default function EncryptedMarkdownPage({
@@ -72,7 +62,6 @@ export default function EncryptedMarkdownPage({
   salt,
   iv,
   ciphertext,
-  variant = 'prose',
 }: EncryptedMarkdownPageProps) {
   const { status, plaintext, error, decrypt, reset } = useDecryptContent(salt, iv, ciphertext);
   const [password, setPassword] = useState('');
@@ -129,52 +118,51 @@ export default function EncryptedMarkdownPage({
   if ((status !== 'done' && !isCached) || !displayContent) {
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center">
-        <h1 className="mb-4 text-[22px] font-medium text-fg">{title}</h1>
-        <p className="mb-8 max-w-xs text-center text-sm leading-[1.75] text-muted">
-          This content is encrypted. Enter the password to unlock.
+        <h1 className="mb-2 text-[22px] font-medium text-fg">{title}</h1>
+        <p className="mb-8 text-center text-sm leading-[1.75] text-muted">
+          Enter the password to continue.
         </p>
 
-        <form onSubmit={handleSubmit} className="w-full max-w-[320px] space-y-4">
+        <form onSubmit={handleSubmit} className="w-full max-w-[320px] space-y-1.5">
+          <label
+            htmlFor="password"
+            className="block text-[13px] text-muted"
+          >
+            Password
+          </label>
           <input
+            id="password"
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            placeholder="Enter password"
             autoFocus
             disabled={status === 'deriving' || status === 'decrypting'}
-            className="w-full rounded-lg border border-line bg-glass px-4 py-2.5 text-[15px] text-fg placeholder:text-faint focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30 disabled:opacity-50"
+            className="w-full rounded-lg border border-line bg-glass px-4 py-2.5 text-[15px] text-fg focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30 disabled:opacity-50"
           />
 
           {status === 'error' && (
-            <p className="text-sm text-danger">{error}</p>
+            <p className="pt-1.5 text-sm text-danger">{error}</p>
           )}
 
-          <button
-            type="submit"
-            disabled={!password || status === 'deriving' || status === 'decrypting'}
-            className="w-full cursor-pointer rounded-lg bg-fg px-4 py-2.5 text-[15px] font-medium text-bg transition-opacity hover:opacity-90 disabled:opacity-40"
-          >
-            {status === 'deriving' || status === 'decrypting'
-              ? 'Unlocking...'
-              : 'Unlock'}
-          </button>
+          <div className="pt-2.5">
+            <button
+              type="submit"
+              disabled={!password || status === 'deriving' || status === 'decrypting'}
+              className={`w-full ${primaryButton}`}
+            >
+              {status === 'deriving' || status === 'decrypting'
+                ? 'Unlocking...'
+                : 'Unlock'}
+            </button>
+          </div>
         </form>
-
-        {status === 'deriving' && (
-          <p className="mt-3 text-xs text-faint">
-            Deriving encryption key (this takes ~1 second)...
-          </p>
-        )}
       </div>
     );
   }
 
   // Unlocked: render markdown content
   return (
-    <div
-      className="relative left-1/2 -translate-x-1/2"
-      style={{ width: WIDTHS[variant] }}
-    >
+    <div className="w-full">
       <div className="mb-6 flex items-center justify-between border-b border-line pb-4">
         <h1 className="text-[22px] font-medium text-fg">{title}</h1>
         <button
@@ -239,7 +227,7 @@ export default function EncryptedMarkdownPage({
           },
           blockquote: ({ children, ...props }) => (
             <blockquote
-              className="my-6 rounded-r-lg border-l-2 border-accent/40 bg-glass py-3 pl-4 pr-4 text-fg [&>p]:mb-0 [&>p+p]:mt-3"
+              className="my-6 text-fg [&>p]:mb-0 [&>p+p]:mt-3"
               {...props}
             >
               {children}

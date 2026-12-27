@@ -11,7 +11,6 @@ export default function GlassNudgeAiPage() {
       salt={salt}
       iv={iv}
       ciphertext={ciphertext}
-      variant="prose"
     />
   );
 }

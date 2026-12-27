@@ -56,7 +56,7 @@ export function Checklist({
     <div className="space-y-7">
       {groups.map((group) => (
         <div key={group.heading}>
-          <h3 className="text-[11px] font-semibold uppercase tracking-[0.11em] text-[#78716C] dark:text-[#A8A29E] pb-1.5 mb-1 border-b-2 border-[#1A1A1A] dark:border-[#EBEBEA]">
+          <h3 className="text-[14px] font-semibold text-[#57534E] dark:text-[#A8A29E] pb-1.5 mb-1 border-b border-[#D6D3D1] dark:border-[#44403C]">
             {group.heading}
           </h3>
           {group.items.map((item) => (

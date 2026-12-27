@@ -33,21 +33,21 @@ export const metadata: Metadata = {
 const intakes = [
   {
     term: 'January 2027',
-    where: 'Woodstock · part-time',
+    where: 'Woodstock, part-time',
     status: 'closed' as const,
     statusLabel: 'Closed',
     note: 'The most recent Woodstock part-time start. It ran as a real intake, but the application window has passed. Offers for that term are being confirmed between now and 10 December 2026.',
   },
   {
     term: 'September 2027',
-    where: 'London · part-time',
+    where: 'London, part-time',
     status: 'next' as const,
     statusLabel: 'Next fall cycle',
     note: 'A Fall-start part-time stream at the London campus. Not yet published, but the September intake cycles annually. Requires evening travel to London.',
   },
   {
     term: 'January 2028',
-    where: 'Woodstock · part-time',
+    where: 'Woodstock, part-time',
     status: 'unpub' as const,
     statusLabel: 'Not yet published',
     note: 'Woodstock part-time runs a Winter start (January intakes appear in both 2026 and 2027), so a January 2028 start is the expected next Woodstock intake.',
@@ -112,7 +112,7 @@ const plan = [
     ],
   },
   {
-    term: 'Spring, Year 2 · joins full-time cohort',
+    term: 'Spring, Year 2 (joins full-time cohort)',
     courses: [
       { code: 'NRSG-3011', name: 'Healing and Episodic Health Challenges 1' },
       { code: 'NRSG-1016', name: 'Health Promotion' },
@@ -203,7 +203,7 @@ const timeline = [
 const contacts = [
   {
     name: 'Woodstock/Oxford Regional Campus',
-    role: '369 Finkle Street, Woodstock, ON N4V 1A3 · 519-421-0144 · Mon–Fri 8:30–16:30',
+    role: '369 Finkle Street, Woodstock, ON N4V 1A3; 519-421-0144; Mon–Fri 8:30–16:30',
     email: 'oxford@fanshawec.ca',
   },
   {
@@ -238,7 +238,7 @@ const contacts = [
   },
   {
     name: 'Community Employment Services, Woodstock',
-    role: '40 Metcalf St, Woodstock · 519-539-8161 · the authoritative word on Better Jobs Ontario',
+    role: '40 Metcalf St, Woodstock; 519-539-8161; the authoritative word on Better Jobs Ontario',
     email: 'info@cesoxford.ca',
   },
 ];
@@ -280,7 +280,6 @@ const h2 = 'text-[20px] sm:text-[23px] font-semibold tracking-tight leading-snug
 const note = 'text-[14px] leading-relaxed text-[#78716C] dark:text-[#A8A29E]';
 const body = 'text-[15px] leading-relaxed';
 const card = 'rounded border border-[#E7E5E4] dark:border-[#292524] bg-white dark:bg-[#1C1917]';
-const mono = 'font-mono text-[12px] text-[#0F6153] dark:text-[#5FC7B0]';
 
 const pillStyles: Record<string, string> = {
   closed: 'bg-[#FAE7E2] dark:bg-[#331B16] text-[#9C2F17] dark:text-[#E8907A] border-[#9C2F17] dark:border-[#E8907A]',
@@ -315,8 +314,8 @@ export default function RpnPage() {
     <div className="space-y-14">
       {/* header */}
       <header className="pb-7 border-b-2 border-[#1A1A1A] dark:border-[#EBEBEA]">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0F6153] dark:text-[#5FC7B0] mb-3">
-          Fanshawe College · Woodstock/Oxford Regional Campus
+        <p className="text-[13px] text-[#78716C] dark:text-[#A8A29E] mb-3">
+          Fanshawe College, Woodstock/Oxford Regional Campus
         </p>
         <h1 className="text-[30px] sm:text-[38px] font-bold tracking-tight leading-[1.08] mb-4">
           Practical Nursing, part-time
@@ -344,7 +343,7 @@ export default function RpnPage() {
           {intakes.map((i) => (
             <div key={i.term + i.where} className={`${card} p-4`}>
               <span
-                className={`inline-block text-[10px] font-semibold uppercase tracking-[0.1em] px-2 py-0.5 rounded-sm border mb-2.5 ${pillStyles[i.status]}`}
+                className={`inline-block text-[11px] font-medium px-2.5 py-0.5 rounded-full border mb-2 ${pillStyles[i.status]}`}
               >
                 {i.statusLabel}
               </span>
@@ -365,7 +364,7 @@ export default function RpnPage() {
         <ul className="grid sm:grid-cols-2 gap-px bg-[#E7E5E4] dark:bg-[#292524] border border-[#E7E5E4] dark:border-[#292524] rounded overflow-hidden mb-6">
           {requirements.map((r) => (
             <li key={r.code} className="bg-white dark:bg-[#1C1917] p-3.5">
-              <span className={`${mono} block mb-1`}>{r.code}</span>
+              <span className="font-semibold text-[13.5px] block mb-1">{r.code}</span>
               <span className="text-[13px] text-[#78716C] dark:text-[#A8A29E]">{r.grade}</span>
             </li>
           ))}
@@ -448,7 +447,7 @@ export default function RpnPage() {
           {duolingoScores.map((d) => (
             <li key={d.name} className="bg-white dark:bg-[#1C1917] p-3.5">
               <span className="font-semibold text-[14px] block">{d.name}</span>
-              <span className="font-mono text-[12px] text-[#78716C] dark:text-[#A8A29E]">{d.formula}</span>
+              <span className="text-[12.5px] text-[#78716C] dark:text-[#A8A29E]">{d.formula}</span>
             </li>
           ))}
         </ul>
@@ -485,7 +484,7 @@ export default function RpnPage() {
         <div className="space-y-5 mb-7">
           {plan.map((sem) => (
             <div key={sem.term}>
-              <h3 className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#78716C] dark:text-[#A8A29E] pb-1.5 mb-0.5 border-b-2 border-[#1A1A1A] dark:border-[#EBEBEA]">
+              <h3 className="text-[14px] font-semibold text-[#57534E] dark:text-[#A8A29E] pb-1.5 mb-0.5 border-b border-[#D6D3D1] dark:border-[#44403C]">
                 {sem.term}
               </h3>
               <ul>
@@ -494,7 +493,7 @@ export default function RpnPage() {
                     key={c.code}
                     className="flex gap-2.5 py-1.5 border-b border-[#E7E5E4] dark:border-[#292524] text-[13.5px]"
                   >
-                    <span className={`${mono} w-[68px] sm:w-[82px] shrink-0 pt-px`}>{c.code}</span>
+                    <span className="font-mono text-[12px] text-[#57534E] dark:text-[#A8A29E] w-[68px] sm:w-[82px] shrink-0 pt-px">{c.code}</span>
                     <span className="leading-snug">{c.name}</span>
                   </li>
                 ))}
@@ -535,7 +534,7 @@ export default function RpnPage() {
               key={t.what}
               className="grid sm:grid-cols-[150px_1fr] gap-x-5 gap-y-1 py-3 border-b border-[#E7E5E4] dark:border-[#292524]"
             >
-              <div className="font-mono text-[12.5px] font-medium text-[#0F6153] dark:text-[#5FC7B0]">
+              <div className="text-[12.5px] font-medium text-[#57534E] dark:text-[#A8A29E]">
                 {t.date}
               </div>
               <div>
@@ -585,8 +584,8 @@ export default function RpnPage() {
             },
           ].map((s, i) => (
             <li key={s.b} className="grid grid-cols-[26px_1fr] gap-3">
-              <span className="w-[26px] h-[26px] grid place-items-center rounded-full bg-[#0F6153] dark:bg-[#5FC7B0] text-white dark:text-[#0F1614] font-semibold text-[12px]">
-                {i + 1}
+              <span className="pt-0.5 text-[13px] font-medium text-[#78716C] dark:text-[#A8A29E]">
+                {i + 1}.
               </span>
               <div>
                 <p className="font-semibold text-[14.5px]">{s.b}</p>
@@ -643,30 +642,21 @@ export default function RpnPage() {
         title="Paying for it"
         intro="Short answer on the career-switch grant: no, not for the part-time route. The obstacle is structural rather than immigration status. Permanent residents are eligible for these programs in principle; what disqualifies the part-time path is the three-year length and the part-time course load."
       >
-        <div className="rounded border border-[#E7E5E4] dark:border-[#292524] border-l-4 border-l-[#9C2F17] dark:border-l-[#E8907A] bg-[#FAE7E2] dark:bg-[#331B16] p-4 mb-7">
-          <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-[#9C2F17] dark:text-[#E8907A] mb-2">
-            The decisive fork
-          </span>
-          <p className="text-[14px] leading-relaxed">
-            The <strong className="font-semibold">Ontario Learn and Stay Grant</strong> names Fanshawe’s
-            Practical Nursing diploma at the Woodstock campus specifically, and covers tuition, compulsory
-            fees, books and supplies. But it requires full-time study. Choosing part-time closes the door
-            on it. If full-time study is possible at all, that single change is likely worth more than
-            everything else here combined. The trade-off is a service commitment: six months working in
-            the Southwest region for every year funded.
-          </p>
-        </div>
+        <p className={`${body} mb-7`}>
+          The <strong className="font-semibold">Ontario Learn and Stay Grant</strong> names Fanshawe’s
+          Practical Nursing diploma at the Woodstock campus specifically, and covers tuition, compulsory
+          fees, books and supplies. But it requires full-time study. Choosing part-time closes the door
+          on it. If full-time study is possible at all, that single change is likely worth more than
+          everything else here combined. The trade-off is a service commitment: six months working in
+          the Southwest region for every year funded.
+        </p>
 
         <ul className="space-y-3">
           {funding.map((f) => (
             <li key={f.name} className={`${card} p-3.5`}>
               <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 mb-1.5">
                 <span className="font-semibold text-[14.5px]">{f.name}</span>
-                <span
-                  className={`inline-block text-[10px] font-semibold uppercase tracking-[0.1em] px-2 py-0.5 rounded-sm border ${
-                    f.open ? pillStyles.next : pillStyles.closed
-                  }`}
-                >
+                <span className="text-[12px] text-[#78716C] dark:text-[#A8A29E]">
                   {f.open ? 'Available' : 'Not available'}
                 </span>
               </div>
@@ -708,7 +698,7 @@ export default function RpnPage() {
             <li key={c.email} className="bg-white dark:bg-[#1C1917] p-3.5">
               <p className="font-semibold text-[14px]">{c.name}</p>
               <p className="text-[12.5px] leading-snug text-[#78716C] dark:text-[#A8A29E] my-1">{c.role}</p>
-              <p className="font-mono text-[11.5px] break-all text-[#0F6153] dark:text-[#5FC7B0]">
+              <p className="font-mono text-[11.5px] break-all">
                 {c.email}
               </p>
             </li>

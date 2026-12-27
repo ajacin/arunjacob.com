@@ -22,20 +22,16 @@ export default function Nav() {
     <header className="print:hidden">
       <nav
         aria-label="Main"
-        className="flex h-[88px] items-center justify-between border-b border-line"
+        className="flex h-[72px] items-center justify-between border-b border-line"
       >
         <Link
           href="/"
-          className="group flex items-center gap-2.5 text-[15px] font-medium tracking-tight text-fg"
+          className="text-[15px] font-medium tracking-tight text-fg"
         >
-          <span
-            aria-hidden="true"
-            className="h-2 w-2 rounded-full bg-accent transition-transform duration-300 group-hover:scale-125"
-          />
           Arun Jacob
         </Link>
 
-        <div className="flex items-center gap-0.5 sm:gap-1">
+        <div className="flex items-center gap-1">
           {navItems.map(({ path, name }) => {
             const isActive = pathname === path;
             return (
@@ -43,10 +39,8 @@ export default function Nav() {
                 key={path}
                 href={path}
                 aria-current={isActive ? 'page' : undefined}
-                className={`rounded-full px-3 py-2 text-[11px] font-medium uppercase tracking-[0.16em] transition-colors duration-300 ${
-                  isActive
-                    ? 'text-accent'
-                    : 'text-muted hover:text-fg'
+                className={`rounded-full px-3 py-2 text-[13px] font-medium transition-colors duration-300 ${
+                  isActive ? 'text-fg' : 'text-muted hover:text-fg'
                 }`}
               >
                 {name}

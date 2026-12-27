@@ -2,7 +2,6 @@ export interface ProjectLink {
   label: string;
   href: string;
   external: boolean;
-  kind?: 'primary' | 'secondary';
 }
 
 export interface ProjectBadge {
@@ -49,7 +48,6 @@ const glassNudge: Project = {
       label: 'Visit glassnudge.app',
       href: 'https://glassnudge.app',
       external: true,
-      kind: 'primary',
     },
   ],
   badge: {
@@ -80,13 +78,11 @@ const fedNews: Project = {
       label: 'Read the latest',
       href: '/newsletter',
       external: false,
-      kind: 'primary',
     },
     {
       label: 'Subscribe',
       href: 'https://www.fednews.fyi/subscribe',
       external: true,
-      kind: 'secondary',
     },
   ],
 };
@@ -109,7 +105,6 @@ const fullscript: Project = {
       label: 'Visit fullscript.com',
       href: 'https://fullscript.com',
       external: true,
-      kind: 'primary',
     },
   ],
 };
@@ -132,7 +127,6 @@ const iexceed: Project = {
       label: 'Visit i-exceed.com',
       href: 'https://www.i-exceed.com',
       external: true,
-      kind: 'primary',
     },
   ],
 };
@@ -155,7 +149,6 @@ const oracleLending: Project = {
       label: 'View the product',
       href: 'https://www.oracle.com/financial-services/banking/corporate-lending-process-management/',
       external: true,
-      kind: 'primary',
     },
   ],
 };
@@ -178,7 +171,6 @@ const oracleFcis: Project = {
       label: 'View the product',
       href: 'https://www.oracle.com/financial-services/banking/flexcube-investor-servicing/',
       external: true,
-      kind: 'primary',
     },
   ],
 };

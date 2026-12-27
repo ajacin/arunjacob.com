@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { EmailButton } from '@/components/email-button';
 import { ArrowRight } from '@/components/icons';
 import { ProjectCard } from '@/components/project-card';
@@ -7,7 +6,7 @@ import { Reveal } from '@/components/reveal';
 import { SectionHeading } from '@/components/section-heading';
 import { education, roles } from '@/lib/experience';
 import { projects } from '@/lib/projects';
-import { chip, primaryButton, secondaryButton } from '@/lib/ui';
+import { primaryButton } from '@/lib/ui';
 
 export const metadata: Metadata = {
   title: 'Work',
@@ -19,24 +18,21 @@ export const metadata: Metadata = {
 export default function WorkPage() {
   return (
     <>
-      <section className="pb-14 pt-16 sm:pb-20 sm:pt-24">
+      <section className="pb-12 pt-16 sm:pb-16 sm:pt-20">
         <Reveal>
-          <p className="eyebrow">Experience</p>
-        </Reveal>
-        <Reveal delay={80}>
-          <h1 className="mt-4 max-w-[20ch] text-[clamp(2.4rem,6vw,4rem)] font-light leading-[1.02] tracking-[-0.04em] text-fg">
-            The work, in order.
+          <h1 className="text-[clamp(2.4rem,6vw,4rem)] font-light leading-[1.02] tracking-[-0.04em] text-fg">
+            Work
           </h1>
         </Reveal>
-        <Reveal delay={160}>
-          <p className="mt-6 max-w-[60ch] text-[16px] leading-7 text-muted">
-            I&apos;ve spent ten years shipping product interfaces at scale
-            across healthcare, pharmacy, corporate banking, and lending. I build
-            the Node.js and TypeScript services underneath them. Below is the
-            full timeline, plus selected products and platforms.
+        <Reveal delay={80}>
+          <p className="mt-6 text-[16px] leading-7 text-muted">
+            Ten years of product interfaces across healthcare, pharmacy,
+            corporate banking, and lending, with the Node.js and TypeScript
+            services underneath. The full timeline, then selected products and
+            platforms.
           </p>
         </Reveal>
-        <Reveal delay={240}>
+        <Reveal delay={160}>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
               href="/resume.pdf"
@@ -52,8 +48,8 @@ export default function WorkPage() {
         </Reveal>
       </section>
 
-      <section className="pt-20 sm:pt-24">
-        <SectionHeading eyebrow="Timeline" />
+      <section className="pt-16 sm:pt-20">
+        <SectionHeading title="Experience" />
         <ol className="border-l border-line pl-6 sm:pl-8">
           {roles.map((role) => (
             <li
@@ -62,24 +58,24 @@ export default function WorkPage() {
             >
               <span
                 aria-hidden="true"
-                className="absolute -left-[calc(1.5rem+3px)] top-2 h-1.5 w-1.5 rounded-full bg-accent ring-4 ring-bg sm:-left-[calc(2rem+3px)]"
+                className="absolute -left-[calc(1.5rem+3px)] top-2 h-1.5 w-1.5 rounded-full bg-muted ring-4 ring-bg sm:-left-[calc(2rem+3px)]"
               />
 
               <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
                 <div>
-                  <h2 className="text-[17px] font-medium tracking-tight text-fg">
+                  <h3 className="text-[17px] font-medium tracking-tight text-fg">
                     {role.company}
-                  </h2>
+                  </h3>
                   <p className="mt-0.5 text-[14px] text-muted">{role.title}</p>
                 </div>
-                <div className="font-mono text-[11px] text-faint sm:text-right">
+                <div className="text-[12px] text-faint sm:text-right">
                   <p>{role.period}</p>
                   <p className="mt-0.5">{role.location}</p>
                 </div>
               </div>
 
               {role.note ? (
-                <p className="mt-3 max-w-[62ch] text-[13px] italic leading-6 text-faint">
+                <p className="mt-3 text-[13px] leading-6 text-faint">
                   {role.note}
                 </p>
               ) : null}
@@ -96,11 +92,9 @@ export default function WorkPage() {
                 ))}
               </ul>
 
-              <ul className="mt-4 flex flex-wrap gap-1.5">
+              <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-1 text-[12px] text-faint">
                 {role.stack.map((item) => (
-                  <li key={item} className={chip}>
-                    {item}
-                  </li>
+                  <li key={item}>{item}</li>
                 ))}
               </ul>
             </li>
@@ -108,11 +102,8 @@ export default function WorkPage() {
         </ol>
       </section>
 
-      <section className="pt-20 sm:pt-24">
-        <SectionHeading
-          eyebrow="Selected work"
-          title="Products and platforms I've worked on."
-        />
+      <section className="pt-16 sm:pt-20">
+        <SectionHeading title="Selected work" />
         <div className="grid gap-4 md:grid-cols-2">
           {projects.map((project) => (
             <ProjectCard key={project.name} project={project} />
@@ -120,8 +111,8 @@ export default function WorkPage() {
         </div>
       </section>
 
-      <section className="pt-20 sm:pt-24">
-        <SectionHeading eyebrow="Education" />
+      <section className="pb-10 pt-16 sm:pb-16 sm:pt-20">
+        <SectionHeading title="Education" />
         <div className="grid gap-3 sm:grid-cols-2">
           {education.map((item) => (
             <div key={item.school} className="glass-card p-5">
@@ -129,29 +120,12 @@ export default function WorkPage() {
               <p className="mt-1 text-[13px] leading-6 text-muted">
                 {item.degree}
               </p>
-              <p className="mt-3 font-mono text-[11px] text-faint">
-                {item.period} · {item.location}
+              <p className="mt-3 flex gap-3 text-[12px] text-faint">
+                <span>{item.period}</span>
+                <span>{item.location}</span>
               </p>
             </div>
           ))}
-        </div>
-      </section>
-
-      <section className="pb-10 pt-20 sm:pb-16 sm:pt-24">
-        <SectionHeading
-          eyebrow="Contact"
-          title="Hiring for a senior front‑end or full‑stack role?"
-        />
-        <p className="max-w-[58ch] text-[15px] leading-7 text-muted">
-          I&apos;m open to senior roles where the interface matters and the
-          backend is part of the job. The fastest way to reach me is email.
-        </p>
-        <div className="mt-7 flex flex-wrap gap-3">
-          <EmailButton />
-          <Link href="/newsletter" className={secondaryButton}>
-            Read FedNews
-            <ArrowRight className="h-4 w-4" />
-          </Link>
         </div>
       </section>
     </>

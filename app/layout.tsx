@@ -64,7 +64,6 @@ export default function RootLayout({
       </head>
       <body>
         <div className="relative isolate min-h-screen">
-          <div aria-hidden="true" className="site-grid" />
           <main className="relative z-10 mx-auto w-full max-w-[1086px] px-5 sm:px-8">
             <Nav />
             {children}

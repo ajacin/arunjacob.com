@@ -109,7 +109,7 @@ const components = {
   ),
   blockquote: (props: BlockquoteProps) => (
     <blockquote
-      className="my-6 rounded-r-lg border-l-2 border-accent/40 bg-glass py-3 pl-4 pr-4 text-muted [&>p]:mb-0 [&>p+p]:mt-3"
+      className="my-6 text-muted [&>p]:mb-0 [&>p+p]:mt-3"
       {...props}
     />
   ),
