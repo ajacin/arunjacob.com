@@ -57,7 +57,7 @@ export default function HomePage() {
 
         <Reveal delay={260}>
           <p className="mt-8 text-[13px] text-faint">
-            Woodstock, Ontario. Remote.
+            Woodstock, Ontario.
           </p>
         </Reveal>
       </section>
