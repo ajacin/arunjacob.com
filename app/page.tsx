@@ -80,9 +80,6 @@ export default function HomePage() {
                 <p className="text-[12px] text-faint sm:text-right">
                   {role.period}
                 </p>
-                <p className="text-[13px] leading-6 text-muted sm:col-span-2">
-                  {role.summary}
-                </p>
               </div>
             </Reveal>
           ))}
